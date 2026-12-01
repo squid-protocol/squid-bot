@@ -7171,7 +7171,7 @@
      "red_main_issues": 273,
      "tend_bot_prs": 285
     },
-    "churn_calls": 5624,
+    "churn_calls": 5648,
     "churn_writes": 482,
     "churn_writes_busiest_hour": 59,
     "peak_hour": 4444,
@@ -7213,17 +7213,18 @@
     },
     "worker_writes": 71
    },
-   "churn_merged": 49,
+   "churn_merged": 50,
    "ci_busy_hours": 2.23,
    "first_pass": {
     "first_pass": 30,
-    "merged": 49
+    "merged": 50
    },
    "holds": {
     "pace": 1,
-    "paused": 0,
+    "paused": 144,
     "prs-need-work": 0
    },
+   "hosts": 2,
    "idle_blockers": {
     "#8079": 1,
     "#8088": 3,
@@ -7240,103 +7241,127 @@
    "idle_ticks": 40,
    "items_done": 11,
    "limits": {
-    "hosts": 1,
+    "hosts": 2,
     "hours": {
      "00": {
-      "code-gen": 60
+      "code-gen": 60,
+      "tokens": 60
      },
      "01": {
       "code-gen": 55,
+      "tokens": 60,
       "unknown": 5
      },
      "02": {
-      "code-gen": 60
+      "code-gen": 60,
+      "tokens": 60
      },
      "03": {
-      "code-gen": 60
+      "code-gen": 60,
+      "tokens": 60
      },
      "04": {
-      "code-gen": 60
+      "code-gen": 60,
+      "tokens": 60
      },
      "05": {
       "code-gen": 32,
-      "no-work": 28
+      "no-work": 28,
+      "tokens": 60
      },
      "06": {
       "code-gen": 59,
-      "no-work": 1
+      "no-work": 1,
+      "tokens": 60
      },
      "07": {
       "code-gen": 40,
-      "no-work": 20
+      "no-work": 20,
+      "tokens": 60
      },
      "08": {
       "code-gen": 43,
-      "no-work": 17
+      "no-work": 17,
+      "tokens": 60
      },
      "09": {
       "ci": 7,
-      "code-gen": 53
+      "code-gen": 53,
+      "tokens": 60
      },
      "10": {
       "ci": 7,
-      "no-work": 53
+      "no-work": 53,
+      "tokens": 60
      },
      "11": {
       "code-gen": 7,
-      "no-work": 53
+      "no-work": 53,
+      "tokens": 60
      },
      "12": {
       "ci": 15,
       "code-gen": 29,
-      "no-work": 16
+      "no-work": 16,
+      "tokens": 60
      },
      "13": {
-      "code-gen": 60
+      "code-gen": 60,
+      "tokens": 60
      },
      "14": {
       "code-gen": 6,
       "no-work": 49,
+      "tokens": 60,
       "unknown": 5
      },
      "15": {
       "ci": 14,
       "no-work": 38,
+      "tokens": 60,
       "unknown": 8
      },
      "16": {
       "code-gen": 13,
       "no-work": 45,
+      "tokens": 60,
       "unknown": 2
      },
      "17": {
       "code-gen": 46,
+      "tokens": 60,
       "unknown": 14
      },
      "18": {
       "ci": 14,
       "code-gen": 22,
-      "no-work": 24
+      "no-work": 24,
+      "tokens": 60
      },
      "19": {
       "code-gen": 3,
-      "no-work": 57
+      "no-work": 57,
+      "tokens": 60
      },
      "20": {
       "code-gen": 28,
-      "no-work": 32
+      "no-work": 32,
+      "tokens": 60
      },
      "21": {
       "code-gen": 41,
-      "no-work": 19
+      "no-work": 19,
+      "tokens": 60
      },
      "22": {
       "no-work": 25,
+      "tokens": 60,
       "unknown": 35
      },
      "23": {
       "code-gen": 39,
       "no-work": 8,
+      "tokens": 60,
       "unknown": 13
      }
     },
@@ -7344,15 +7369,16 @@
      "ci": 57,
      "code-gen": 816,
      "no-work": 485,
+     "tokens": 1440,
      "unknown": 82
     }
    },
    "loop_runs": 19,
-   "loops_per_merged_pr": 0.39,
-   "max_workers": 2,
+   "loops_per_merged_pr": 0.38,
+   "max_workers": 4,
    "new_work_share": 0.857,
-   "paused_hours": 0.0,
-   "pr_open_to_merge_h_median": 0.74,
+   "paused_hours": 24.0,
+   "pr_open_to_merge_h_median": 1.99,
    "precheck": {
     "failed_again": 0,
     "passed": 58,
@@ -7377,8 +7403,8 @@
       "merged": 2
      },
      "7": {
-      "fixed": 0,
-      "merged": 0
+      "fixed": 1,
+      "merged": 1
      },
      "8+": {
       "fixed": 0,
@@ -7394,10 +7420,10 @@
     "fix_runs": 11
    },
    "review_wait_min_median": 3.0,
-   "slices_merged": 27,
-   "slot_use": 0.567,
+   "slices_merged": 28,
+   "slot_use": 0.283,
    "usd": 90.76,
-   "usd_per_merged_churn_pr": 1.85,
+   "usd_per_merged_churn_pr": 1.82,
    "worker_hours": {
     "new_work": 23.32,
     "pr_fix": 0.85,
@@ -30492,6 +30518,171 @@
     "slot_use": 0.0,
     "usd": 0.0,
     "usd_per_merged_churn_pr": null,
+    "worker_hours": {
+     "new_work": 0.0,
+     "pr_fix": 0.0,
+     "precheck_retry": 0.0,
+     "send_back": 0.0
+    }
+   },
+   "2026-11-08": {
+    "api": {
+     "churn_by_caller": {
+      "watchdog_checks": 24
+     },
+     "churn_calls": 24,
+     "churn_writes": 0,
+     "churn_writes_busiest_hour": 0,
+     "peak_hour": null,
+     "readings": 0,
+     "readings_at_zero": 0,
+     "used_by_hour": {},
+     "worker_calls": 0,
+     "worker_top_runs": {},
+     "worker_writes": 0
+    },
+    "churn_merged": 1,
+    "ci_busy_hours": 0.0,
+    "first_pass": {
+     "first_pass": 0,
+     "merged": 1
+    },
+    "holds": {
+     "pace": 0,
+     "paused": 144,
+     "prs-need-work": 0
+    },
+    "idle_blockers": {},
+    "idle_causes": {},
+    "idle_hours": 0.0,
+    "idle_ticks": 0,
+    "items_done": 0,
+    "limits": {
+     "hosts": 1,
+     "hours": {
+      "00": {
+       "tokens": 60
+      },
+      "01": {
+       "tokens": 60
+      },
+      "02": {
+       "tokens": 60
+      },
+      "03": {
+       "tokens": 60
+      },
+      "04": {
+       "tokens": 60
+      },
+      "05": {
+       "tokens": 60
+      },
+      "06": {
+       "tokens": 60
+      },
+      "07": {
+       "tokens": 60
+      },
+      "08": {
+       "tokens": 60
+      },
+      "09": {
+       "tokens": 60
+      },
+      "10": {
+       "tokens": 60
+      },
+      "11": {
+       "tokens": 60
+      },
+      "12": {
+       "tokens": 60
+      },
+      "13": {
+       "tokens": 60
+      },
+      "14": {
+       "tokens": 60
+      },
+      "15": {
+       "tokens": 60
+      },
+      "16": {
+       "tokens": 60
+      },
+      "17": {
+       "tokens": 60
+      },
+      "18": {
+       "tokens": 60
+      },
+      "19": {
+       "tokens": 60
+      },
+      "20": {
+       "tokens": 60
+      },
+      "21": {
+       "tokens": 60
+      },
+      "22": {
+       "tokens": 60
+      },
+      "23": {
+       "tokens": 60
+      }
+     },
+     "minutes": {
+      "tokens": 1440
+     }
+    },
+    "loop_runs": 0,
+    "loops_per_merged_pr": 0.0,
+    "max_workers": 2,
+    "new_work_share": null,
+    "paused_hours": 24.0,
+    "pr_open_to_merge_h_median": 63.3,
+    "precheck": {
+     "failed_again": 0,
+     "passed": 0,
+     "sent_back": 0
+    },
+    "quality": {
+     "by_size": {
+      "1-2": {
+       "fixed": 0,
+       "merged": 0
+      },
+      "3-4": {
+       "fixed": 0,
+       "merged": 0
+      },
+      "5": {
+       "fixed": 0,
+       "merged": 0
+      },
+      "6": {
+       "fixed": 0,
+       "merged": 0
+      },
+      "7": {
+       "fixed": 1,
+       "merged": 1
+      },
+      "8+": {
+       "fixed": 0,
+       "merged": 0
+      }
+     },
+     "causes": {},
+     "fix_runs": 0
+    },
+    "review_wait_min_median": null,
+    "slices_merged": 1,
+    "slot_use": 0.0,
+    "usd": 0.0,
+    "usd_per_merged_churn_pr": 0.0,
     "worker_hours": {
      "new_work": 0.0,
      "pr_fix": 0.0,
