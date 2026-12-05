@@ -2391,6 +2391,35 @@ QUALITY_DAY_MIN_N = 5  # a window's bucket rate is drawn from 5 merged PRs up; f
 QUALITY_DAYS = 120
 QUALITY_SIZE_WINDOW = 14  # days behind each point of the size lines: 7 and 8+ file PRs are too rare for a week
 QUALITY_TABLE_DAYS = 28  # the by-size table and its intervals
+# Owner 2026-12-05: the 6, 7 and 8+ lines never got data. Since 2026-11-13 only a launcher-granted file-cap exception lets a
+# worker go past 5 files, so 6+ PRs fell to ~2% (20 of 1,009 Nov 14 - Dec 4), about one a day: split three ways, a 14-day
+# window almost never held QUALITY_DAY_MIN_N of one size. The chart now draws ONE "6+ files" line (6 + 7 + 8+ + the old
+# lump); the table keeps 6, 7 and 8+ apart under it, where the 28-day sums can carry their wide intervals.
+QUALITY_SIX_UP = ("6", "7", "8+", QUALITY_LUMP)
+QUALITY_BACKFILL_FILE = "quality_backfill.json"
+
+
+def apply_quality_backfill(factory: dict, fix: dict) -> int:
+    """Corrections to factory.json's quality.by_size (quality_backfill.json on the dashboard branch): {"hosts": {host:
+    {day: {"expect": by_size, "by_size": by_size}}}}. Each host republishes its whole record from its own disk, so a fix
+    written into factory.json itself is lost at that host's next push; this file is not. A correction is applied to the
+    combined day (the difference between by_size and expect, bucket by bucket) only while the host's recorded by_size
+    still equals `expect`: a day the host has re-recorded since is left as recorded, never counted twice. Returns how
+    many were applied."""
+    hosts, days, applied = factory.get("hosts") or {}, factory.get("days") or {}, 0
+    for host, per_day in (fix.get("hosts") or {}).items():
+        for day, c in (per_day or {}).items():
+            expect, new = c.get("expect") or {}, c.get("by_size") or {}
+            rec = ((hosts.get(host) or {}).get(day) or {}).get("quality") or {}
+            if not expect or rec.get("by_size") != expect or day not in days:
+                continue
+            by_size = days[day].setdefault("quality", {}).setdefault("by_size", {})
+            for b in {*expect, *new}:
+                slot = by_size.setdefault(b, {"merged": 0, "fixed": 0})
+                for k in ("merged", "fixed"):
+                    slot[k] = slot.get(k, 0) + (new.get(b) or {}).get(k, 0) - (expect.get(b) or {}).get(k, 0)
+            applied += 1
+    return applied
 
 
 def _quality_zero() -> dict:
@@ -2500,8 +2529,7 @@ def render_quality(data: dict, today: date, cfg: Config) -> str | None:
 
     def six_up(w: dict) -> tuple[int, int]:  # 6, 7, 8+ and the old lump
         s = w["by_size"]
-        names = ("6", "7", "8+", QUALITY_LUMP)
-        return sum(s[b]["fixed"] for b in names), sum(s[b]["merged"] for b in names)
+        return sum(s[b]["fixed"] for b in QUALITY_SIX_UP), sum(s[b]["merged"] for b in QUALITY_SIX_UP)
 
     def pct(k: int, n: int) -> str:
         return f"{100 * k / n:.0f}%" if n else "–"
@@ -2546,9 +2574,12 @@ def render_quality(data: dict, today: date, cfg: Config) -> str | None:
         has a wide bar: that is what a handful of PRs can say, drawn instead of a line that looks sure of itself."""
         nonlocal y
         tot = quality_total(data)
-        rows = [(f"{b} files", tot["by_size"][b], cls) for b, cls in QUALITY_SIZES]
-        if tot["by_size"][QUALITY_LUMP]["merged"]:
-            rows.append((f"{QUALITY_LUMP} (not split)", tot["by_size"][QUALITY_LUMP], "s4"))
+        six = {k: sum(tot["by_size"][b][k] for b in QUALITY_SIX_UP) for k in ("merged", "fixed")}
+        # 6+ is the line on the chart (its hue); 6, 7, 8+ and the unsplit lump are its parts, indented and neutral
+        rows = [(f"{b} files", tot["by_size"][b], cls) for b, cls in QUALITY_SIZES if b not in QUALITY_SIX_UP]
+        rows.append(("6+ files (all)", six, "s4"))
+        rows += [(f"\u2003{b} files", tot["by_size"][b], "n") for b in ("6", "7", "8+")]
+        rows.append((f"\u2003{QUALITY_LUMP} (not split)", tot["by_size"][QUALITY_LUMP], "n"))
         rows = [r for r in rows if r[1]["merged"]]
         if not rows:
             return
@@ -2627,19 +2658,17 @@ def render_quality(data: dict, today: date, cfg: Config) -> str | None:
     days14 = quality_days(data, window=QUALITY_SIZE_WINDOW)
     size_series = []
     for b, cls in QUALITY_SIZES:
+        if b in QUALITY_SIX_UP:
+            continue
         vals = [_rate(d["by_size"][b]["fixed"], d["by_size"][b]["merged"], QUALITY_DAY_MIN_N) for d in days14]
         last_b = days14[-1]["by_size"][b]
         size_series.append((f"{b} files", cls, vals,
                             f"{b} files, last {QUALITY_SIZE_WINDOW} days: {last_b['fixed']} of {last_b['merged']} merged PRs "
                             "needed a fix", {"n": [d["by_size"][b]["merged"] for d in days14]}))
-    if any(d["by_size"][QUALITY_LUMP]["merged"] for d in days14):  # days recorded before the 6 / 7 / 8+ split
-        last_b = days14[-1]["by_size"][QUALITY_LUMP]
-        size_series.append((f"{QUALITY_LUMP} files", "s4",
-                            [_rate(d["by_size"][QUALITY_LUMP]["fixed"], d["by_size"][QUALITY_LUMP]["merged"], QUALITY_DAY_MIN_N)
-                             for d in days14],
-                            f"6 or more files, recorded before they were split, last {QUALITY_SIZE_WINDOW} days: "
-                            f"{last_b['fixed']} of {last_b['merged']} merged PRs needed a fix",
-                            {"dash": True, "n": [d["by_size"][QUALITY_LUMP]["merged"] for d in days14]}))
+    six14 = [six_up(d) for d in days14]  # one line for 6, 7, 8+ and the unsplit lump: each alone is too rare to draw
+    size_series.append(("6+ files", "s4", [_rate(k, n, QUALITY_DAY_MIN_N) for k, n in six14],
+                        f"6 or more files (6, 7, 8+ and days recorded before the split), last {QUALITY_SIZE_WINDOW} days: "
+                        f"{six14[-1][0]} of {six14[-1][1]} merged PRs needed a fix", {"n": [n for _, n in six14]}))
     chart(f"Fix rate by PR size: share of merged PRs that needed a review send-back or CI fix run "
           f"({QUALITY_SIZE_WINDOW}-day window)", size_series, "%")
     size_table()
@@ -2658,8 +2687,8 @@ def render_quality(data: dict, today: date, cfg: Config) -> str | None:
     out.append(f'<text class="meta" x="{pad}" y="{y - 6}">Each point is the {QUALITY_SIZE_WINDOW} days (sizes) or '
                f'{QUALITY_WINDOW} days (causes) ending on it, fewer at the start. A size line needs '
                f'{QUALITY_DAY_MIN_N} merged PRs in its window.</text>')
-    out.append(f'<text class="meta" x="{pad}" y="{y + 12}">n = PRs behind the last point. Dashed = 6 or more files, recorded '
-               'before 6, 7 and 8+ were split.</text>')
+    out.append(f'<text class="meta" x="{pad}" y="{y + 12}">n = PRs behind the last point. 6+ = 6, 7 and 8+ files together '
+               '(each is too rare for a line since the 5-file cap); the table splits them.</text>')
     out.append(f'<text class="meta" x="{pad}" y="{y + 30}">Tiles: the last {QUALITY_WINDOW} days, change on the '
                f'{QUALITY_WINDOW} before. Causes are labelled by a model from each fix run&apos;s report.</text>')
     out.append(f'<text class="meta" x="{pad}" y="{y + 48}">Data: factory.json "quality", summed over every orchestrator '
@@ -2949,6 +2978,13 @@ def main(argv: list[str] | None = None) -> int:
             data = {**data, "factory": json.loads(factory_file.read_text())}
         except ValueError as e:
             print(f"::warning title=Fleet CI report::factory.json unreadable: {e}", file=sys.stderr)
+        backfill_file = a.out / QUALITY_BACKFILL_FILE
+        if data.get("factory") and backfill_file.exists():
+            try:
+                n = apply_quality_backfill(data["factory"], json.loads(backfill_file.read_text()))
+                print(f"{QUALITY_BACKFILL_FILE}: {n} host-day corrections applied")
+            except ValueError as e:
+                print(f"::warning title=Fleet CI report::{QUALITY_BACKFILL_FILE} unreadable: {e}", file=sys.stderr)
     (a.out / "dashboard.svg").write_text(render(data, a.days, today, cfg), encoding="utf-8")
     goals_svg = render_goals(data, today, cfg)
     if goals_svg:

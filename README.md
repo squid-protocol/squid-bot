@@ -94,7 +94,7 @@ This is the evidence behind the small-PR rule, tracked since Oct 10. For every m
 | 5 | 256 | **38%** |
 | 6+ | 256 | **55%** |
 
-About one PR in six needs a fix at 1-2 files and one in four at 3-4; at 5 files it is nearly two in five, and past 5 more than half. The most common causes are a derived file not refreshed (stale), a conflict with `main`, and `main` itself being red or flaky. The chart covers every orchestrator host and gains a point each day: each point is the 7 days ending on it, and a size line is drawn only where those 7 days have 5 PRs or more. The tiles score the last 7 days against the 7 before. The 5-file cap stays until the 5+ line comes down to the 3-4 line. The data is in `factory.json`'s `quality` field.
+About one PR in six needs a fix at 1-2 files and one in four at 3-4; at 5 files it is nearly two in five, and past 5 more than half. The most common causes are a derived file not refreshed (stale), a conflict with `main`, and `main` itself being red or flaky. The chart covers every orchestrator host and gains a point each day: each size point is the 14 days ending on it (causes: 7), and a size line is drawn only where its window has 5 PRs or more. Since Nov 13 a worker can pass 5 files only with a launcher-granted exception, so 6, 7 and 8+ file PRs became rare (about 2% of merged PRs, one a day): the chart draws them as one **6+** line and the table below it splits them. Nov 7 to Dec 4: 1-2 files 15%, 3-4 files 22%, 5 files 27%, 6+ files 56% (48 PRs). The tiles score the last 7 days against the 7 before. The 5-file cap stays until the 5+ line comes down to the 3-4 line. The data is in `factory.json`'s `quality` field.
 
 ---
 
