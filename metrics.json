@@ -42877,6 +42877,7 @@
     "writes": {
      "github-actions": {
       "busiest_hour": 1,
+      "busiest_minute": 1,
       "hours": {
        "04": 1,
        "07": 1,
@@ -42886,6 +42887,7 @@
      },
      "github-actions[bot]": {
       "busiest_hour": 5,
+      "busiest_minute": 2,
       "hours": {
        "01": 1,
        "04": 5,
@@ -42907,7 +42909,8 @@
       "total": 34
      },
      "squid-protocol": {
-      "busiest_hour": 867,
+      "busiest_hour": 1065,
+      "busiest_minute": 68,
       "hours": {
        "00": 23,
        "01": 7,
@@ -42919,11 +42922,11 @@
        "08": 15,
        "09": 6,
        "11": 7,
-       "12": 867,
+       "12": 1065,
        "13": 26,
        "14": 16,
-       "15": 88,
-       "16": 13,
+       "15": 98,
+       "16": 14,
        "17": 2,
        "18": 6,
        "19": 6,
@@ -42931,10 +42934,11 @@
        "21": 2,
        "23": 14
       },
-      "total": 1196
+      "total": 1405
      },
      "squid-shepherd[bot]": {
       "busiest_hour": 49,
+      "busiest_minute": 29,
       "hours": {
        "00": 46,
        "01": 10,
