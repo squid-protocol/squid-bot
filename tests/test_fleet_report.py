@@ -900,19 +900,38 @@ def test_writes_are_counted_per_account_and_hour_and_drawn_against_the_guidance(
     events = [{"event": "labeled", "actor": {"login": "me"}, "created_at": f"{day}T03:30:00Z"},
               {"event": "subscribed", "actor": {"login": "me"}, "created_at": f"{day}T03:31:00Z"},  # not a write
               {"event": "merged", "actor": {"login": "shep[bot]"}, "created_at": f"{day}T04:10:00Z"},
-              {"event": "labeled", "actor": {"login": "me"}, "created_at": "2026-10-12T23:00:00Z"}]  # the day before
+              {"event": "labeled", "actor": {"login": "me"}, "created_at": "2026-10-12T23:00:00Z"},  # the day before
+              {"event": "milestoned", "actor": {"login": "me"}, "created_at": f"{day}T03:30:20Z"}]  # a write (Dec 2 retag)
     monkeypatch.setattr(dashboard, "gh_json", lambda path: comments if "comments" in path else events)
     monkeypatch.setattr(dashboard, "gh_graphql", lambda query, **v: {"search": {
         "nodes": [{"createdAt": f"{day}T03:45:00Z", "author": {"login": "me"}}] if "is:pr" in v["q"] else [],
         "pageInfo": {"hasNextPage": False}}})
     w = dashboard.fetch_writes_day("o/r", day)
-    assert w["me"] == {"total": 7, "busiest_hour": 7, "hours": {"03": 7}}  # 5 comments, 1 label, 1 PR
+    assert w["me"] == {"total": 8, "busiest_hour": 8, "busiest_minute": 2, "hours": {"03": 8}}  # 5 comments, label, milestone, PR
     assert w["shep[bot]"]["total"] == 2
     data = _factory_data()
     for d in data["scorecard"]["days"]:
         data["scorecard"]["days"][d]["writes"] = w
     svg = dashboard.render(data, 10, TODAY, dashboard.Config(repo="owner/repo"))
-    assert "GitHub writes — busiest hour per account" in svg and "me: busiest hour 7 writes, 7 that day" in svg
+    assert "GitHub writes — busiest hour per account" in svg
+    assert "me: busiest hour 8 writes, busiest minute 2 (limit ~80), 8 that day" in svg
+    assert "the same on every plan" in svg
+
+
+def test_a_day_with_a_handful_of_runs_neither_draws_nor_scales_the_failed_rate():
+    """Owner 2026-12-05: Nov 28 read 100% failed from ONE judged run and stretched the Efficiency axis to 100%."""
+    data = _factory_data()
+    rows = data["days"]
+    small = sorted(rows)[-3]
+    for d in rows:  # every day 2% failed on 500 judged runs, except one stopped day with 1 run that failed
+        rows[d]["runs"].update(success=490, failure=10)
+        (rows[d].get("detail") or {}).pop("bot_outcomes", None)
+    rows[small]["runs"].update(success=0, failure=1)
+    svg = dashboard.render(data, 10, TODAY, dashboard.Config(repo="owner/repo"))
+    ET.fromstring(svg)
+    assert "▲ 100% · 1 run<" in svg and "only 1 CI run passed or failed (under 20): not drawn as a rate" in svg
+    eff = svg.split("· Efficiency —", 1)[1].split("· GitHub", 1)[0]
+    assert ">100%<" not in eff  # the axis follows the real days, not the one-run day
 
 
 def _quality_day(sizes, causes, merged, first_pass):
