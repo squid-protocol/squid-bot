@@ -1,0 +1,402 @@
+{
+ "hosts": {
+  "nyx": {
+   "2026-10-18": {
+    "by_size": {
+     "1-2": {
+      "fixed": 3,
+      "merged": 7
+     },
+     "3-4": {
+      "fixed": 2,
+      "merged": 8
+     },
+     "5": {
+      "fixed": 1,
+      "merged": 3
+     },
+     "6": {
+      "fixed": 1,
+      "merged": 1
+     },
+     "7": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "8+": {
+      "fixed": 0,
+      "merged": 0
+     }
+    },
+    "expect": {
+     "1-2": {
+      "fixed": 3,
+      "merged": 7
+     },
+     "3-4": {
+      "fixed": 2,
+      "merged": 8
+     },
+     "5": {
+      "fixed": 1,
+      "merged": 3
+     },
+     "6+": {
+      "fixed": 1,
+      "merged": 1
+     }
+    },
+    "prs": [
+     5535
+    ]
+   },
+   "2026-10-20": {
+    "by_size": {
+     "1-2": {
+      "fixed": 1,
+      "merged": 9
+     },
+     "3-4": {
+      "fixed": 4,
+      "merged": 16
+     },
+     "5": {
+      "fixed": 3,
+      "merged": 5
+     },
+     "6": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "7": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "8+": {
+      "fixed": 1,
+      "merged": 1
+     }
+    },
+    "expect": {
+     "1-2": {
+      "fixed": 1,
+      "merged": 9
+     },
+     "3-4": {
+      "fixed": 4,
+      "merged": 16
+     },
+     "5": {
+      "fixed": 3,
+      "merged": 5
+     },
+     "6+": {
+      "fixed": 1,
+      "merged": 1
+     }
+    },
+    "prs": [
+     5717
+    ]
+   },
+   "2026-10-28": {
+    "by_size": {
+     "1-2": {
+      "fixed": 3,
+      "merged": 25
+     },
+     "3-4": {
+      "fixed": 2,
+      "merged": 10
+     },
+     "5": {
+      "fixed": 3,
+      "merged": 4
+     },
+     "6": {
+      "fixed": 0,
+      "merged": 2
+     },
+     "7": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "8+": {
+      "fixed": 0,
+      "merged": 0
+     }
+    },
+    "expect": {
+     "1-2": {
+      "fixed": 3,
+      "merged": 25
+     },
+     "3-4": {
+      "fixed": 2,
+      "merged": 10
+     },
+     "5": {
+      "fixed": 3,
+      "merged": 4
+     },
+     "6+": {
+      "fixed": 0,
+      "merged": 2
+     }
+    },
+    "prs": [
+     6864,
+     6848
+    ]
+   },
+   "2026-10-29": {
+    "by_size": {
+     "1-2": {
+      "fixed": 0,
+      "merged": 7
+     },
+     "3-4": {
+      "fixed": 3,
+      "merged": 19
+     },
+     "5": {
+      "fixed": 3,
+      "merged": 4
+     },
+     "6": {
+      "fixed": 0,
+      "merged": 1
+     },
+     "7": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "8+": {
+      "fixed": 0,
+      "merged": 0
+     }
+    },
+    "expect": {
+     "1-2": {
+      "fixed": 0,
+      "merged": 7
+     },
+     "3-4": {
+      "fixed": 3,
+      "merged": 19
+     },
+     "5": {
+      "fixed": 3,
+      "merged": 4
+     },
+     "6+": {
+      "fixed": 0,
+      "merged": 1
+     }
+    },
+    "prs": [
+     6988
+    ]
+   },
+   "2026-10-30": {
+    "by_size": {
+     "1-2": {
+      "fixed": 1,
+      "merged": 13
+     },
+     "3-4": {
+      "fixed": 2,
+      "merged": 16
+     },
+     "5": {
+      "fixed": 1,
+      "merged": 4
+     },
+     "6": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "7": {
+      "fixed": 1,
+      "merged": 2
+     },
+     "8+": {
+      "fixed": 0,
+      "merged": 0
+     }
+    },
+    "expect": {
+     "1-2": {
+      "fixed": 1,
+      "merged": 13
+     },
+     "3-4": {
+      "fixed": 2,
+      "merged": 16
+     },
+     "5": {
+      "fixed": 1,
+      "merged": 4
+     },
+     "6+": {
+      "fixed": 1,
+      "merged": 2
+     }
+    },
+    "prs": [
+     7137,
+     7054
+    ]
+   },
+   "2026-10-31": {
+    "by_size": {
+     "1-2": {
+      "fixed": 0,
+      "merged": 6
+     },
+     "3-4": {
+      "fixed": 1,
+      "merged": 3
+     },
+     "5": {
+      "fixed": 0,
+      "merged": 9
+     },
+     "6": {
+      "fixed": 0,
+      "merged": 1
+     },
+     "7": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "8+": {
+      "fixed": 0,
+      "merged": 0
+     }
+    },
+    "expect": {
+     "1-2": {
+      "fixed": 0,
+      "merged": 6
+     },
+     "3-4": {
+      "fixed": 1,
+      "merged": 3
+     },
+     "5": {
+      "fixed": 0,
+      "merged": 9
+     },
+     "6+": {
+      "fixed": 0,
+      "merged": 1
+     }
+    },
+    "prs": [
+     7303
+    ]
+   },
+   "2026-11-04": {
+    "by_size": {
+     "1-2": {
+      "fixed": 3,
+      "merged": 8
+     },
+     "3-4": {
+      "fixed": 4,
+      "merged": 12
+     },
+     "5": {
+      "fixed": 0,
+      "merged": 5
+     },
+     "6": {
+      "fixed": 1,
+      "merged": 2
+     },
+     "7": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "8+": {
+      "fixed": 0,
+      "merged": 0
+     }
+    },
+    "expect": {
+     "1-2": {
+      "fixed": 3,
+      "merged": 8
+     },
+     "3-4": {
+      "fixed": 4,
+      "merged": 12
+     },
+     "5": {
+      "fixed": 0,
+      "merged": 5
+     },
+     "6+": {
+      "fixed": 1,
+      "merged": 2
+     }
+    },
+    "prs": [
+     7672,
+     7648
+    ]
+   },
+   "2026-11-17": {
+    "by_size": {
+     "1-2": {
+      "fixed": 1,
+      "merged": 11
+     },
+     "3-4": {
+      "fixed": 1,
+      "merged": 2
+     },
+     "5": {
+      "fixed": 0,
+      "merged": 2
+     },
+     "6": {
+      "fixed": 1,
+      "merged": 1
+     },
+     "7": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "8+": {
+      "fixed": 0,
+      "merged": 0
+     }
+    },
+    "expect": {
+     "1-2": {
+      "fixed": 1,
+      "merged": 11
+     },
+     "3-4": {
+      "fixed": 1,
+      "merged": 2
+     },
+     "5": {
+      "fixed": 0,
+      "merged": 2
+     },
+     "6+": {
+      "fixed": 1,
+      "merged": 1
+     }
+    },
+    "prs": [
+     8555
+    ]
+   }
+  }
+ },
+ "note": "Corrections to factory.json quality.by_size per host and UTC day, applied by fleet_report only while the host's recorded by_size still equals 'expect'. Built by squid-bot scripts/quality_backfill.py, last run 2026-12-05."
+}
