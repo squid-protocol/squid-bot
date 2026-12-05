@@ -42,6 +42,10 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 REFRESH_DAYS = 3  # today, yesterday and the day before can still change
+# Owner 2026-12-05: Nov 28's "100% of runs failed" was ONE judged run (the fleet was stopped: 5 runs that day, 4 of them
+# the bot's own), and it stretched the Efficiency panel to 100%. A day with fewer judged runs is no rate: it neither
+# joins the line nor sets the axis, and is marked at the top with its count instead.
+FAILED_MIN_RUNS = 20
 OUTCOMES = ("success", "failure", "cancelled", "skipped")
 DETAIL_BACKFILL = 4  # older days missing the sampled detail, filled a few per run (API budget)
 # Runner time, 2026-10-24 rework. A fixed 24 runs a day, from page 1 of four 6-hour windows, was mostly noise: run cost
@@ -1953,7 +1957,7 @@ def render(data: dict, days: int, today: date, cfg: Config | None = None, view: 
         proof_detail.append(f"Reruns that passed: {_fmt(passed / (passed + failed) if passed + failed else None, 'pct')} "
                             f"({passed} passed, {failed} failed again; {total} total)")
         proof_detail.extend(f"{name}: {count} reruns, {ok} passed, {again} failed again" for name, count, ok, again in reruns[:12])
-    saved_values, saved_tips, failed_values, failed_tips = [], [], [], []
+    saved_values, saved_tips, failed_values, failed_tips, failed_few = [], [], [], [], []
     for _, row in rows:
         c = row.get("detail", {}).get("cancel_savings")
         share = saved_share(c) if c else None
@@ -1967,16 +1971,25 @@ def render(data: dict, days: int, today: date, cfg: Config | None = None, view: 
         ok, bad = judged_runs(row)
         judged = ok + bad
         bot_note = " · the bot's own workflows left out" if (row.get("detail") or {}).get("bot_outcomes") else ""
-        failed_values.append(100 * bad / judged if judged else None)
+        few = bool(judged) and judged < FAILED_MIN_RUNS
+        failed_values.append(100 * bad / judged if judged and not few else None)
+        failed_few.append((100 * bad / judged, judged) if few else None)
         failed_tips.append(f'{100 * bad / judged:.1f}% of runs failed ({bad:,} of {judged:,} CI runs that '
-                           f'passed or failed{bot_note})' if judged else "")
-    saved_values, failed_values = settled(saved_values), settled(failed_values)
+                           f'passed or failed{bot_note})' if judged and not few else "")
+    saved_values, failed_values, failed_few = settled(saved_values), settled(failed_values), settled(failed_few)
     top, chart_h = y, 120
     pct_axis = _nice_axis(max([1.0] + [v for v in saved_values + failed_values if v is not None]))
     frame(top, chart_h, pct_axis, f"{panel} · Efficiency — % of run minutes saved by early cancellation (est.) and % of runs failed",
           lambda v: f"{v:g}%", ". ".join(proof_detail))
     line_series(top, chart_h, saved_values, pct_axis[0], tips=saved_tips, cls="saved")
     line_series(top, chart_h, failed_values, pct_axis[0], tips=failed_tips, cls="failedl")
+    for i, few in enumerate(failed_few):  # too few runs for a rate: a mark with its count, off the axis
+        if few:
+            pct, n = few
+            out.append(f'<text class="clip" x="{x_mid(i):.1f}" y="{top - 8}" text-anchor="middle"><title>'
+                       f'{escape(_fmt_day(rows[i][0]))}: {pct:.0f}% of runs failed, but only {n} CI run{"s" * (n != 1)} '
+                       f'passed or failed (under {FAILED_MIN_RUNS}): not drawn as a rate</title>▲ {pct:.0f}% · {n} run'
+                       f'{"s" * (n != 1)}</text>')
     legend(top - 30, [("minutes saved (est.)", "saved"), ("runs failed", "failed")])
     y = top + chart_h + 70
     panel += 1
@@ -2021,16 +2034,19 @@ def render(data: dict, days: int, today: date, cfg: Config | None = None, view: 
         top, chart_h = y, 110
         axis = _nice_axis(max([WRITE_GUIDE_H] + [w.get(a, {}).get("busiest_hour", 0) for w in writes for a in actors]))
         frame(top, chart_h, axis, f"{panel} · GitHub writes — busiest hour per account", lambda v: f"{v:g}",
-              "comments, label and state changes, merges, new PRs and issues; GitHub's secondary-limit guidance "
-              f"is about {WRITE_GUIDE_H} content-creating requests an hour per account")
+              "comments, label, milestone and state changes, merges, new PRs and issues; GitHub's secondary limits are "
+              f"about {WRITE_GUIDE_H} content-creating requests an hour and {WRITE_GUIDE_MIN} a minute per account, "
+              "the same on every plan")
         yl = top + chart_h - chart_h * WRITE_GUIDE_H / axis[0]
         out.append(f'<line class="avg" x1="{left}" x2="{right}" y1="{yl:.1f}" y2="{yl:.1f}"/>')
         limit_label(f"~{WRITE_GUIDE_H}/h", yl, [i for i, w in enumerate(writes)
                                                 if any(w.get(a, {}).get("busiest_hour", 0) >= 0.85 * WRITE_GUIDE_H for a in actors)])
         for a, cls in zip(actors, ("cum", "failedl", "saved")):
             line_series(top, chart_h, [w[a]["busiest_hour"] if a in w else None for w in writes], axis[0], cls=cls,
-                        tips=[f"{a}: busiest hour {w[a]['busiest_hour']} writes, {w[a]['total']} that day" if a in w
-                              else "" for w in writes])
+                        tips=[f"{a}: busiest hour {w[a]['busiest_hour']} writes"
+                              + (f", busiest minute {w[a]['busiest_minute']} (limit ~{WRITE_GUIDE_MIN})"
+                                 if "busiest_minute" in w[a] else "")
+                              + f", {w[a]['total']} that day" if a in w else "" for w in writes])
         legend(top - 30, [(a, c) for a, c in zip(actors, ("bot", "failed", "saved"))])
         y = top + chart_h + 70
         panel += 1
@@ -2162,8 +2178,13 @@ def red_main_day(repo: str, day: str, label: str) -> dict:
 # from the hourly quota. Owner 2026-10-24: watch them. A day's writes by actor and hour, from the repo's own records:
 # comments, write-type issue/PR events (labels, closes, ready, merges) and the PRs and issues opened.
 WRITE_EVENTS = ("labeled", "unlabeled", "closed", "reopened", "ready_for_review", "convert_to_draft", "renamed",
-                "assigned", "unassigned", "review_requested", "merged", "head_ref_force_pushed")
+                "assigned", "unassigned", "review_requested", "merged", "head_ref_force_pushed",
+                # 2026-12-05: the Dec 2 retag set 198 milestones in its busiest hour; uncounted, that hour read 867, not ~1,065
+                "milestoned", "demilestoned", "locked", "unlocked")
+# GitHub's "in general" content-creation limits per account (docs, 2026-12-05): the same on every plan; only apps owned by
+# a GitHub Enterprise Cloud organisation get a higher PRIMARY quota (15,000/h), and these secondary ones do not move.
 WRITE_GUIDE_H = 500
+WRITE_GUIDE_MIN = 80
 CREATED_SEARCH = """query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
   pageInfo { hasNextPage endCursor }
   nodes { ... on PullRequest { createdAt author { login } } ... on Issue { createdAt author { login } } } } }"""
@@ -2173,10 +2194,12 @@ def fetch_writes_day(repo: str, day: str, max_pages: int = 60) -> dict:
     """{actor: {"total", "busiest_hour", "hours": {HH: n}}} for one UTC day. Issue events have no date filter, so they
     are read newest first down to the day (recent days only: about 30 pages for a busy day)."""
     hours: dict[str, Counter] = {}
+    minutes: dict[str, Counter] = {}  # the 80/min limit is the one a bulk script trips first
 
     def add(actor: str | None, stamp: str) -> None:
         if actor and stamp.startswith(day):
             hours.setdefault(actor, Counter())[stamp[11:13]] += 1
+            minutes.setdefault(actor, Counter())[stamp[11:16]] += 1
 
     for page in range(1, max_pages + 1):
         got = gh_json(f"repos/{repo}/issues/comments?since={day}T00:00:00Z&sort=created&direction=asc&per_page=100"
@@ -2203,7 +2226,8 @@ def fetch_writes_day(repo: str, day: str, max_pages: int = 60) -> dict:
             if not sr["pageInfo"]["hasNextPage"]:
                 break
             after = sr["pageInfo"]["endCursor"]
-    return {a: {"total": sum(c.values()), "busiest_hour": max(c.values()), "hours": dict(sorted(c.items()))}
+    return {a: {"total": sum(c.values()), "busiest_hour": max(c.values()), "busiest_minute": max(minutes[a].values()),
+                "hours": dict(sorted(c.items()))}
             for a, c in sorted(hours.items(), key=lambda kv: -sum(kv[1].values()))}
 
 
