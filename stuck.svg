@@ -59,24 +59,24 @@
 <g class="root">
   <rect class="bg" x="0.5" y="0.5" width="919" height="307" rx="10"/>
   <text class="h1" x="24" y="36">squid-protocol/gitgalaxy: what is stuck right now</text>
-  <text class="lead" x="24" y="58">4 of 8 open PRs have not moved in 6+ hours.</text>
+  <text class="lead" x="24" y="58">4 of 12 open PRs have not moved in 6+ hours.</text>
   <text class="lead" x="24" y="77">A PR with two reasons counts under both. A cause shared by 3+ PRs is one problem, not 3.</text>
-  <text class="h2" x="24" y="120">ground-truth</text>
-  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>ground-truth: 1 PRs, oldest 17.6 days: #8564</title></rect>
-  <text class="meta" x="638.0" y="120">1 PRs · oldest 17.6 days</text>
+  <text class="h2" x="24" y="120">draft (CI skipped)</text>
+  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>draft (CI skipped): 2 PRs, oldest 2.0 days: #10365, #10487</title></rect>
+  <text class="meta" x="638.0" y="120">2 PRs · oldest 2.0 days</text>
   <text class="h2" x="24" y="146">full-suite</text>
-  <rect class="stk-one" x="330" y="134" width="300.0" height="16" rx="3"><title>full-suite: 1 PRs, oldest 47 h: #9997</title></rect>
-  <text class="meta" x="638.0" y="146">1 PRs · oldest 47 h</text>
-  <text class="h2" x="24" y="172">full-suite part 5/5</text>
-  <rect class="stk-one" x="330" y="160" width="300.0" height="16" rx="3"><title>full-suite part 5/5: 1 PRs, oldest 47 h: #9997</title></rect>
-  <text class="meta" x="638.0" y="172">1 PRs · oldest 47 h</text>
-  <text class="h2" x="24" y="198">draft (CI skipped)</text>
-  <rect class="stk-one" x="330" y="186" width="300.0" height="16" rx="3"><title>draft (CI skipped): 1 PRs, oldest 37 h: #10035</title></rect>
-  <text class="meta" x="638.0" y="198">1 PRs · oldest 37 h</text>
-  <text class="h2" x="24" y="224">dependency bump</text>
-  <rect class="stk-one" x="330" y="212" width="300.0" height="16" rx="3"><title>dependency bump: 1 PRs, oldest 15 h: #10097</title></rect>
-  <text class="meta" x="638.0" y="224">1 PRs · oldest 15 h</text>
-  <text class="h2" x="24" y="262">Main: no red-main issue open.</text>
-  <text class="meta" x="24" y="286">Read from the GitHub API at 2026-12-05T01:29Z; draft and dependency PRs are counted but are not failures.</text>
+  <rect class="stk-one" x="330" y="134" width="150.0" height="16" rx="3"><title>full-suite: 1 PRs, oldest 20 h: #10484</title></rect>
+  <text class="meta" x="488.0" y="146">1 PRs · oldest 20 h</text>
+  <text class="h2" x="24" y="172">ground-truth</text>
+  <rect class="stk-one" x="330" y="160" width="150.0" height="16" rx="3"><title>ground-truth: 1 PRs, oldest 20 h: #10484</title></rect>
+  <text class="meta" x="488.0" y="172">1 PRs · oldest 20 h</text>
+  <text class="h2" x="24" y="198">Analyze</text>
+  <rect class="stk-one" x="330" y="186" width="150.0" height="16" rx="3"><title>Analyze: 1 PRs, oldest 17 h: #10503</title></rect>
+  <text class="meta" x="488.0" y="198">1 PRs · oldest 17 h</text>
+  <text class="h2" x="24" y="224">merge conflict</text>
+  <rect class="stk-one" x="330" y="212" width="150.0" height="16" rx="3"><title>merge conflict: 1 PRs, oldest 17 h: #10503</title></rect>
+  <text class="meta" x="488.0" y="224">1 PRs · oldest 17 h</text>
+  <text class="h2" x="24" y="262">Main: 2 red-main issue(s) open, the oldest 6 h.</text>
+  <text class="meta" x="24" y="286">Read from the GitHub API at 2026-12-08T21:54Z; draft and dependency PRs are counted but are not failures.</text>
 </g>
 </svg>
