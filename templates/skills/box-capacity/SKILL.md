@@ -27,8 +27,8 @@ tests/tools/test_box_status.py):
 | Verdict | Means | Do |
 |---|---|---|
 | GREEN | headroom | launch; heavy work only into a free slot (`free_slots`) |
-| YELLOW | load >= 70% of cores, CPU pressure >= 15%, disk I/O pressure >= 50%, memory pressure >= 5%, memory available < 20%, or all slots held | light work only: a read-only scout, a narrow `pytest -k`, review; no proof, sweep, gate, full suite, Docker run |
-| RED | load >= cores, CPU pressure >= 40%, memory pressure >= 20%, or memory available < 10% | launch nothing; see 4 |
+| YELLOW | load >= 70% of cores, CPU pressure >= 15%, disk I/O pressure >= 50%, memory pressure >= 5%, memory available < 20%, disk free < min(10%, 100 GB) or inodes free < 10% on /, the temp dir or the repo's disk, or all slots held | light work only: a read-only scout, a narrow `pytest -k`, review; no proof, sweep, gate, full suite, Docker run |
+| RED | load >= cores, CPU pressure >= 40%, memory pressure >= 20%, memory available < 10%, or disk free < min(5%, 25 GB) / inodes free < 5% | launch nothing; see 4 |
 
 Swap merely in use is shown but not judged alone: it can be old pages pushed out by a spike long gone (4 GB of swap with
 22 GB available and 0% memory pressure is GREEN). Paging NOW shows as memory pressure.
@@ -56,6 +56,22 @@ alive 15+ minutes is listed as `STRAY?` with its pid.
 Heavy: `pr_gates.py --fast` / `--ratchets`, the full or a large pytest run (hundreds of tests or `-n`), `det_port.py run` /
 `check`, `proof_sweep.py`, `evidence.py prove`, `cics_census.py survey`, `crucible_check.py` (golden: `golden-lock.sh`, not
 `heavy-run.sh`), any `EQUIVALENCE_E2E=1` run, a galaxyscope scan of a corpus.
+A queued `heavy-run.sh pr_gates --fast` can wait past a 10 min background timeout: start it with `timeout` 3600000 (#6260).
+**Running one without losing it (traps hit many times):**
+- A foreground call dies at 10 minutes and many heavy jobs run longer (`pr_gates --fast` alone ~12 min; `--ratchets`,
+  `survivor_attack.py try` / `facts`, `det_mutation.py run`, a cold `mvs38j.sh image`). Use `tests/tools/box/bg-job.sh
+  start NAME -- ...` then `wait NAME`; run `--fast` and `--ratchets` as separate jobs and never pipe a gate through `tail` (#10032).
+- An empty log for 30+ minutes is a queued job, not a hang. `fuser -v /tmp/gitgalaxy-scratch/locks/heavy.slot1` names the
+  holder. A long-lived child (`sysgen.py serve`) inherits the slot lock and can hold it forever: report the holder (#8917).
+- `ladder_refresh.py` takes its own slot: never wrap it in `heavy-run.sh` (it waits on itself, silently) (#6589).
+- `heavy-run.sh` is a shell script: run it directly, never through `python`. A scan of a few tiny files needs no slot.
+- Killing the `bg-job.sh` wrapper pid leaves the Python child running: kill the child by pid, and stop its container
+  (`gg-mvs38j-sysgen`) before a rerun (#8672, #9487).
+- Unset `EQUIVALENCE_E2E` before `pr_gates --fast`, or its test selection runs the e2e proofs (#10067).
+- `affected` runs against the checked-out corpora: compare with main before chasing a failure, and fetch an unfetched
+  corpus first (`mainframe_corpus.py fetch`), or the ground-truth ratchet fails (#9038).
+- Concurrent workers share `/tmp/gitgalaxy-scratch/claude/`: log under your own subdirectory, not `ratchets.log` (#10033).
+
 Light: `pytest file -k name` on a few tests, `ruff`, `git`, `gh api`, reading files, `register.py render`.
 Put the wrapping in every worker brief (the `gitgalaxy-pr-worker` agent already says so) and do it yourself.
 
@@ -87,7 +103,7 @@ pytest, a `--jobs` sweep) reads `GG_JOB_CORES` the same way, never `os.cpu_count
   same source files waits, or is told the exact seams (a new function / block / test at a distinct anchor, never a reorder).
   Hot files on this repo: `gitgalaxy/tools/cobol_to_java/det/cics.py`, `det/program.py`, `det/stmt.py`,
   `cobol_to_java_transaction_forge.py`, `cobolrt/Cobol.java`, the spec under `gitgalaxy/standards/cics/`, and the test files
-  agents append to (`tests/cobol_mainframe/test_det_translate.py`, `test_equivalence_cics.py`,
+  agents append to (`tests/cobol_mainframe/test_det_translate.py`, `test_equivalence_cics.py` and its family files,
   `tests/cics_crucible/test_cics_runtimes.py`): two PRs appending at the same anchor conflict; the second to merge keeps
   both blocks.
 - **Generated / ratchet files:** golden masters (`golden-lock.sh crucible_check.py --update --yes`), the ruff/mypy baselines (regenerate),
@@ -105,3 +121,4 @@ pytest, a `--jobs` sweep) reads `GG_JOB_CORES` the same way, never `os.cpu_count
 - [ ] Singletons it needs (Db2, golden lock, pins) are free or queued behind their holder.
 - [ ] The brief says: heavy commands through `heavy-run.sh`, golden through `golden-lock.sh`, own scratch subdir.
 - [ ] My own heavy runs are counted and wrapped too.
+- [ ] File-cap grant (#8422): pass `churn queue add --file-cap-exception` only for an atomic rename, a pin bump, a new language profile, or a mechanical one-line change across many files. Never for a feature, and equivalence-case work stays one program per PR. A worker cannot grant its own; a report with **Needs a file-cap grant** is the cue to re-queue the item with the grant.
