@@ -2403,8 +2403,11 @@ def render_goals(data: dict, today: date, cfg: Config) -> str | None:
 # point is the trailing QUALITY_WINDOW days, so a new point lands every day without one day's few PRs swinging a line.
 # fixed order: the hue follows the bucket. 6, 7 and 8+ are recorded apart since 2026-11-18 (owner: the 5-file cap works,
 # so are 6 and 7 files ok too?); days recorded before that, and a host not yet updated, carry one "6+" lump (QUALITY_LUMP)
-QUALITY_SIZES = (("1-2", "s1"), ("3-4", "s3"), ("5", "s2"), ("6", "s4"), ("7", "s5"), ("8+", "s6"))
+# Owner 2026-12-09: 8, 9 and 10+ are recorded apart too (promoter-bot SIZE_BUCKETS); days recorded before that carry one
+# "8+" lump (QUALITY_LUMP8), kept and shown as its own row until it ages out of the table's window.
+QUALITY_SIZES = (("1-2", "s1"), ("3-4", "s3"), ("5", "s2"), ("6", "s4"), ("7", "s5"), ("8", "s6"), ("9", "n"), ("10+", "n"))
 QUALITY_LUMP = "6+"
+QUALITY_LUMP8 = "8+"
 QUALITY_CAUSES = (("stale", "derived file not refreshed", "s1"), ("conflict", "conflict with main", "s3"),
                   ("collateral", "broke other tests", "s2"), ("env", "main red / flake / infra", "s4"))
 QUALITY_OTHER = ("own_test", "review", "other", "unlabelled")  # folded into one neutral line
@@ -2414,12 +2417,12 @@ QUALITY_WINDOW = 7  # days summed into each daily point
 QUALITY_DAY_MIN_N = 5  # a window's bucket rate is drawn from 5 merged PRs up; fewer is a gap in the line
 QUALITY_DAYS = 120
 QUALITY_SIZE_WINDOW = 14  # days behind each point of the size lines: 7 and 8+ file PRs are too rare for a week
-QUALITY_TABLE_DAYS = 28  # the by-size table and its intervals
+QUALITY_TABLE_DAYS = 14  # the by-size table and its intervals (owner 2026-12-09: the last two weeks only)
 # Owner 2026-12-05: the 6, 7 and 8+ lines never got data. Since 2026-11-13 only a launcher-granted file-cap exception lets a
 # worker go past 5 files, so 6+ PRs fell to ~2% (20 of 1,009 Nov 14 - Dec 4), about one a day: split three ways, a 14-day
 # window almost never held QUALITY_DAY_MIN_N of one size. The chart now draws ONE "6+ files" line (6 + 7 + 8+ + the old
-# lump); the table keeps 6, 7 and 8+ apart under it, where the 28-day sums can carry their wide intervals.
-QUALITY_SIX_UP = ("6", "7", "8+", QUALITY_LUMP)
+# lump); the table keeps every size apart under it, each with its wide interval.
+QUALITY_SIX_UP = ("6", "7", "8", "9", "10+", QUALITY_LUMP8, QUALITY_LUMP)
 QUALITY_BACKFILL_FILE = "quality_backfill.json"
 
 
@@ -2447,7 +2450,7 @@ def apply_quality_backfill(factory: dict, fix: dict) -> int:
 
 
 def _quality_zero() -> dict:
-    return {"by_size": {b: {"merged": 0, "fixed": 0} for b in [*(b for b, _ in QUALITY_SIZES), QUALITY_LUMP]},
+    return {"by_size": {b: {"merged": 0, "fixed": 0} for b in [*(b for b, _ in QUALITY_SIZES), QUALITY_LUMP8, QUALITY_LUMP]},
             "causes": {}, "fix_runs": 0, "merged": 0, "first_pass": 0}
 
 
@@ -2551,7 +2554,7 @@ def render_quality(data: dict, today: date, cfg: Config) -> str | None:
     def five(w: dict) -> tuple[int, int]:
         return w["by_size"]["5"]["fixed"], w["by_size"]["5"]["merged"]
 
-    def six_up(w: dict) -> tuple[int, int]:  # 6, 7, 8+ and the old lump
+    def six_up(w: dict) -> tuple[int, int]:  # 6 to 10+ and the old lumps
         s = w["by_size"]
         return sum(s[b]["fixed"] for b in QUALITY_SIX_UP), sum(s[b]["merged"] for b in QUALITY_SIX_UP)
 
@@ -2594,16 +2597,14 @@ def render_quality(data: dict, today: date, cfg: Config) -> str | None:
     every = max(1, -(-n // 9))  # about nine dates on the axis, always the last
 
     def size_table() -> None:
-        """Last QUALITY_TABLE_DAYS days by size: PRs, fixes, rate and the 95% interval as a dot plot. A rare size (7, 8+)
-        has a wide bar: that is what a handful of PRs can say, drawn instead of a line that looks sure of itself."""
+        """Last QUALITY_TABLE_DAYS days by size: PRs, fixes, rate and the 95% interval as a dot plot. Owner 2026-12-09: one
+        row per size (1-2, 3-4, 5, 6, 7, 8, 9, 10+) over the last two weeks. A rare size has a wide bar: that is what a
+        handful of PRs can say, drawn instead of a line that looks sure of itself. Days recorded before a split keep
+        their lump ("8+", "6+") as a row of its own until they leave the window."""
         nonlocal y
         tot = quality_total(data)
-        six = {k: sum(tot["by_size"][b][k] for b in QUALITY_SIX_UP) for k in ("merged", "fixed")}
-        # 6+ is the line on the chart (its hue); 6, 7, 8+ and the unsplit lump are its parts, indented and neutral
-        rows = [(f"{b} files", tot["by_size"][b], cls) for b, cls in QUALITY_SIZES if b not in QUALITY_SIX_UP]
-        rows.append(("6+ files (all)", six, "s4"))
-        rows += [(f"\u2003{b} files", tot["by_size"][b], "n") for b in ("6", "7", "8+")]
-        rows.append((f"\u2003{QUALITY_LUMP} (not split)", tot["by_size"][QUALITY_LUMP], "n"))
+        rows = [(f"{b} files", tot["by_size"][b], cls) for b, cls in QUALITY_SIZES]
+        rows += [(f"{b} (not split)", tot["by_size"][b], "n") for b in (QUALITY_LUMP8, QUALITY_LUMP)]
         rows = [r for r in rows if r[1]["merged"]]
         if not rows:
             return
@@ -2689,9 +2690,9 @@ def render_quality(data: dict, today: date, cfg: Config) -> str | None:
         size_series.append((f"{b} files", cls, vals,
                             f"{b} files, last {QUALITY_SIZE_WINDOW} days: {last_b['fixed']} of {last_b['merged']} merged PRs "
                             "needed a fix", {"n": [d["by_size"][b]["merged"] for d in days14]}))
-    six14 = [six_up(d) for d in days14]  # one line for 6, 7, 8+ and the unsplit lump: each alone is too rare to draw
+    six14 = [six_up(d) for d in days14]  # one line for 6 to 10+ and the unsplit lumps: the larger sizes are too rare to draw
     size_series.append(("6+ files", "s4", [_rate(k, n, QUALITY_DAY_MIN_N) for k, n in six14],
-                        f"6 or more files (6, 7, 8+ and days recorded before the split), last {QUALITY_SIZE_WINDOW} days: "
+                        f"6 or more files (6 to 10+ and days recorded before the split), last {QUALITY_SIZE_WINDOW} days: "
                         f"{six14[-1][0]} of {six14[-1][1]} merged PRs needed a fix", {"n": [n for _, n in six14]}))
     chart(f"Fix rate by PR size: share of merged PRs that needed a review send-back or CI fix run "
           f"({QUALITY_SIZE_WINDOW}-day window)", size_series, "%")
@@ -2711,8 +2712,8 @@ def render_quality(data: dict, today: date, cfg: Config) -> str | None:
     out.append(f'<text class="meta" x="{pad}" y="{y - 6}">Each point is the {QUALITY_SIZE_WINDOW} days (sizes) or '
                f'{QUALITY_WINDOW} days (causes) ending on it, fewer at the start. A size line needs '
                f'{QUALITY_DAY_MIN_N} merged PRs in its window.</text>')
-    out.append(f'<text class="meta" x="{pad}" y="{y + 12}">n = PRs behind the last point. 6+ = 6, 7 and 8+ files together '
-               '(each is too rare for a line since the 5-file cap); the table splits them.</text>')
+    out.append(f'<text class="meta" x="{pad}" y="{y + 12}">n = PRs behind the last point. 6+ = 6 files and up together '
+               '(each larger size is too rare for a line); the table splits them.</text>')
     out.append(f'<text class="meta" x="{pad}" y="{y + 30}">Tiles: the last {QUALITY_WINDOW} days, change on the '
                f'{QUALITY_WINDOW} before. Causes are labelled by a model from each fix run&apos;s report.</text>')
     out.append(f'<text class="meta" x="{pad}" y="{y + 48}">Data: factory.json "quality", summed over every orchestrator '
@@ -2742,16 +2743,17 @@ def quality_md(data: dict, today: date) -> list[str]:
     if not weeks:
         return []
     out = ["", "### PR quality by size (weekly; quality.svg)", "",
-           "| week | merged | first pass | fix 1-2 | fix 3-4 | fix 5 | fix 6 | fix 7 | fix 8+ | fix 6+ (not split) | fix runs "
-           "| top causes |",
-           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+           "| week | merged | first pass | fix 1-2 | fix 3-4 | fix 5 | fix 6 | fix 7 | fix 8 | fix 9 | fix 10+ "
+           "| fix 8+ (not split) | fix 6+ (not split) | fix runs | top causes |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for w in weeks:
         s = w["by_size"]
         cell = lambda b: f"{s[b]['fixed']}/{s[b]['merged']}" if s[b]["merged"] else "–"  # noqa: E731
         causes = ", ".join(f"{c} {k}" for c, k in sorted(w["causes"].items(), key=lambda x: -x[1])[:3])
         fp = f"{100 * w['first_pass'] / w['merged']:.0f}%" if w["merged"] else "–"
         out.append(f"| {w['week']}{' (partial)' if w['partial'] else ''} | {w['merged']} | {fp} | {cell('1-2')} | "
-                   f"{cell('3-4')} | {cell('5')} | {cell('6')} | {cell('7')} | {cell('8+')} | {cell(QUALITY_LUMP)} | "
+                   f"{cell('3-4')} | {cell('5')} | {cell('6')} | {cell('7')} | {cell('8')} | {cell('9')} | {cell('10+')} | "
+                   f"{cell(QUALITY_LUMP8)} | {cell(QUALITY_LUMP)} | "
                    f"{w['fix_runs']} | {causes or '–'} |")
     return out
 
