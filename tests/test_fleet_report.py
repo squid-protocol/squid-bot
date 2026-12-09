@@ -964,20 +964,21 @@ def test_quality_sheet_draws_daily_rolling_fix_rates_by_size_and_causes():
     assert "0 of 7 PRs · -100 pts" in svg  # 5 files: 0 of 7 this week, against 7 of 7 the window a week before
     assert "3 of 3 PRs" in svg  # 6+: the old lump (3 PRs, all fixed), nothing the week before to compare with
     assert "1 of 21 PRs" in svg  # 1-4 files
-    assert "<polyline" in svg and svg.count("<circle") == 5  # lines; the only dots are the table's (1-2, 3-4, 5, 6+ all, lump)
+    assert "<polyline" in svg and svg.count("<circle") == 4  # lines; the only dots are the table's (1-2, 3-4, 5, lump)
     assert "5 files, last 14 days: 7 of 14 merged PRs needed a fix" in svg  # hover text per line, on the 14-day window
     assert not re.search(r">6\+ files \d+%", svg)  # under 5 PRs in a window: a gap, no line label
     assert "By size, " in svg and "95% interval" in svg  # the table says how sure each rate is
     assert ">stale 25<" in svg and ">other 25<" in svg  # 7 fix runs per 28 merged PRs; review folds into other
     assert ">Oct 13<" in svg and ">Oct 1<" in svg and ">Sep 30<" not in svg  # every 2nd day, counted from the last
     md = "\n".join(dashboard.quality_md(data, TODAY))
-    assert "| fix 5 |" in md and "| fix 6 | fix 7 | fix 8+ |" in md and "(partial)" in md
+    assert "| fix 5 |" in md and "| fix 6 | fix 7 | fix 8 | fix 9 | fix 10+ | fix 8+ (not split) |" in md and "(partial)" in md
     assert dashboard.render_quality(_data(3), TODAY, dashboard.Config(repo="owner/repo")) is None
     assert dashboard.quality_md(_data(3), TODAY) == []
 
 
 def _split_data():
-    """Two weeks where 5, 6 and 7 file PRs are recorded apart and 8+ is rare; the first days carry the old 6+ lump."""
+    """Twenty days where 5, 6 and 7 file PRs are recorded apart; the first days carry the old 6+ lump, day 13 an old 8+
+    lump, and from day 17 on 8, 9 and 10+ are recorded apart (one 10+ PR on day 19)."""
     data = _data(3)
     days = {}
     for k in range(20):
@@ -985,32 +986,42 @@ def _split_data():
         if k < 6:  # recorded before the split: one lump
             sizes = {"1-2": (4, 1), "5": (2, 1), "6+": (3, 2)}
         else:
-            sizes = {"1-2": (4, 1), "5": (2, 0), "6": (2, int(k % 2 == 0)), "7": (1, 1), "8+": (1 if k == 19 else 0, 1 if k == 19 else 0)}
+            sizes = {"1-2": (4, 1), "5": (2, 0), "6": (2, int(k % 2 == 0)), "7": (1, 1)}
+            if k == 13:
+                sizes["8+"] = (2, 1)
+            if k == 19:
+                sizes["10+"] = (1, 1)
         days[d] = _quality_day(sizes, {"stale": 1}, 8, 6)
     data["factory"] = {"days": days}
     return data
 
 
-def test_quality_draws_one_6plus_line_and_splits_6_7_8plus_in_the_table():
-    """Owner 2026-12-05: the 6, 7 and 8+ lines never got data (each too rare past the 5-file cap for a window's 5 PRs).
-    One 6+ line carries them all, the old lump included, with no break at the split; the table keeps them apart."""
+def test_quality_draws_one_6plus_line_and_gives_every_size_a_row_over_two_weeks():
+    """Owner 2026-12-05: one 6+ line carries 6 and up, the old lumps included, with no break at a split. Owner 2026-12-09:
+    the table gives every size its own row (1-2, 3-4, 5, 6, 7, 8, 9, 10+) over the last 14 days only."""
     data = _split_data()
     svg = dashboard.render_quality(data, TODAY, dashboard.Config(repo="owner/repo"))
     ET.fromstring(svg)
     assert re.search(r">5 files \d+%", svg)
     assert re.search(r">6\+ files \d+%<tspan class=\"nlbl\"> n=\d+", svg)  # the one 6+ line, with the PRs behind it
-    for b in ("6", "7", r"8\+"):
+    for b in ("6", "7", "8", "9", r"10\+"):
         assert not re.search(rf">{b} files \d+%", svg)  # no thin line of its own ...
-    assert "\u20038+ files<" in svg and "1 of 1 needed a fix = 100% (95% interval 21-100%)" in svg  # ... the table has it, wide
-    assert "6+ files (all)" in svg and "6+ (not split)" in svg and "Dashed" not in svg
+    assert ">10+ files<" in svg and "10+ files: 1 of 1 needed a fix = 100% (95% interval 21-100%)" in svg  # ... a row, wide
+    assert ">6 files<" in svg and ">7 files<" in svg and "\u2003" not in svg  # own rows, not indented under a 6+ total
+    assert ">8+ (not split)<" in svg and "8+ (not split): 1 of 2 needed a fix" in svg  # an old 8+ lump inside the window
+    assert "6+ (not split)" not in svg and "6+ files (all)" not in svg  # the 6+ lump days are older than 14 days
+    assert ">8 files<" not in svg and ">9 files<" not in svg  # sizes with no PRs in the window get no row
+    assert "By size, Nov 7 – Nov 20" in svg  # the last two weeks only
     six_line = re.search(r'<polyline class="line qs4" points="([^"]+)"', svg)
     assert six_line and len(six_line.group(1).split()) == 19  # unbroken from day 2 (day 1 has 3 PRs) across lump and split days
     assert "FIX RATE, 6+ FILES" in svg
     tot = dashboard.quality_total(data)
-    assert tot["by_size"]["8+"] == {"merged": 1, "fixed": 1} and tot["by_size"]["6+"] == {"merged": 18, "fixed": 12}
-    assert tot["by_size"]["7"] == {"merged": 14, "fixed": 14}
+    assert tot["first"] == "2026-11-07" and tot["last"] == "2026-11-20"
+    assert tot["by_size"]["10+"] == {"merged": 1, "fixed": 1} and tot["by_size"]["8+"] == {"merged": 2, "fixed": 1}
+    assert tot["by_size"]["6+"] == {"merged": 0, "fixed": 0} and tot["by_size"]["7"] == {"merged": 14, "fixed": 14}
+    assert tot["by_size"]["6"] == {"merged": 28, "fixed": 7}
     md = "\n".join(dashboard.quality_md(data, TODAY))
-    assert "| fix 6+ (not split) |" in md
+    assert "| fix 6+ (not split) |" in md and "| fix 10+ |" in md
 
 
 def test_quality_backfill_splits_a_hosts_lump_only_while_the_host_still_has_it():
