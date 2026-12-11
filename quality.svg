@@ -72,25 +72,25 @@
   <text class="lead" x="24" y="77">All hosts. Size lines roll 14 days and causes 7 (rare sizes need the longer window), a new point every day.</text>
   <rect class="tile" x="24.0" y="105" width="164.8" height="76" rx="8"/>
   <text class="k" x="36.0" y="126">FIRST PASS</text>
-  <text class="v" x="36.0" y="154">78%</text>
-  <text class="sub" x="36.0" y="172">435 of 555 merged · +2 pts</text>
+  <text class="v" x="36.0" y="154">77%</text>
+  <text class="sub" x="36.0" y="172">419 of 544 merged · -2 pts</text>
   <rect class="tile" x="200.8" y="105" width="164.8" height="76" rx="8"/>
   <text class="k" x="212.8" y="126">FIX RATE, 1-4 FILES</text>
-  <text class="v" x="212.8" y="154">20%</text>
-  <text class="sub" x="212.8" y="172">77 of 379 PRs · -1 pts</text>
+  <text class="v" x="212.8" y="154">21%</text>
+  <text class="sub" x="212.8" y="172">76 of 365 PRs · +0 pts</text>
   <rect class="tile" x="377.6" y="105" width="164.8" height="76" rx="8"/>
   <text class="k" x="389.6" y="126">FIX RATE, 5 FILES</text>
-  <text class="v" x="389.6" y="154">20%</text>
-  <text class="sub" x="389.6" y="172">20 of 100 PRs · -11 pts</text>
+  <text class="v" x="389.6" y="154">25%</text>
+  <text class="sub" x="389.6" y="172">21 of 84 PRs · -0 pts</text>
   <rect class="tile" x="554.4" y="105" width="164.8" height="76" rx="8"/>
   <text class="k" x="566.4" y="126">FIX RATE, 6+ FILES</text>
-  <text class="v" x="566.4" y="154">30%</text>
-  <text class="sub" x="566.4" y="172">23 of 76 PRs · -3 pts</text>
+  <text class="v" x="566.4" y="154">29%</text>
+  <text class="sub" x="566.4" y="172">28 of 95 PRs · +29 pts</text>
   <rect class="tile" x="731.2" y="105" width="164.8" height="76" rx="8"/>
   <text class="k" x="743.2" y="126">TOP CAUSE</text>
   <text class="v" x="743.2" y="154">conflict</text>
-  <text class="sub" x="743.2" y="172">78 of 212 fix runs</text>
-  <text class="meta" x="896" y="97" text-anchor="end">7 days Dec 3 – Dec 9</text>
+  <text class="sub" x="743.2" y="172">79 of 223 fix runs</text>
+  <text class="meta" x="896" y="97" text-anchor="end">7 days Dec 4 – Dec 10</text>
   <text class="h2" x="24" y="209">Fix rate by PR size: share of merged PRs that needed a review send-back or CI fix run (14-day window)</text>
   <line class="base" x1="68" x2="716" y1="397.0" y2="397.0"/>
   <text class="tick" x="60" y="401.5" text-anchor="end">0%</text>
@@ -102,28 +102,28 @@
   <text class="tick" x="60" y="274.0" text-anchor="end">60%</text>
   <line class="grid" x1="68" x2="716" y1="227.0" y2="227.0"/>
   <text class="tick" x="60" y="231.5" text-anchor="end">80%</text>
-  <text class="tick" x="90.3" y="416" text-anchor="middle">Oct 14</text>
-  <text class="tick" x="168.6" y="416" text-anchor="middle">Oct 21</text>
-  <text class="tick" x="246.8" y="416" text-anchor="middle">Oct 28</text>
-  <text class="tick" x="325.0" y="416" text-anchor="middle">Nov 4</text>
-  <text class="tick" x="403.2" y="416" text-anchor="middle">Nov 11</text>
-  <text class="tick" x="481.4" y="416" text-anchor="middle">Nov 18</text>
-  <text class="tick" x="559.6" y="416" text-anchor="middle">Nov 25</text>
-  <text class="tick" x="637.8" y="416" text-anchor="middle">Dec 2</text>
-  <text class="tick" x="716.0" y="416" text-anchor="middle">Dec 9</text>
-  <polyline class="line qs1" points="79.2,397.0 90.3,338.0 101.5,341.6 112.7,357.9 123.9,361.6 135.0,359.8 146.2,358.8 157.4,359.4 168.6,355.2 179.7,356.9 190.9,357.2 202.1,354.8 213.2,353.8 224.4,353.5 235.6,353.8 246.8,355.9 257.9,356.9 269.1,356.7 280.3,358.1 291.4,359.2 302.6,359.5 313.8,359.6 325.0,361.3 336.1,361.7 347.3,362.8 358.5,366.5 369.7,368.0 380.8,369.1 392.0,370.3 403.2,368.7 414.3,367.1 425.5,368.2 436.7,366.3 447.9,366.4 459.0,367.4 470.2,368.3 481.4,368.7 492.6,368.8 503.7,367.4 514.9,366.0 526.1,364.0 537.2,365.0 548.4,363.1 559.6,363.8 570.8,364.0 581.9,365.2 593.1,365.3 604.3,365.4 615.4,364.6 626.6,364.2 637.8,364.2 649.0,364.3 660.1,364.9 671.3,365.0 682.5,368.8 693.7,367.3 704.8,366.9 716.0,368.6"><title>1-2 files, last 14 days: 37 of 277 merged PRs needed a fix</title></polyline>
-  <polyline class="line qs3" points="79.2,264.2 90.3,269.5 101.5,268.0 112.7,278.2 123.9,284.7 135.0,300.8 146.2,304.9 157.4,313.6 168.6,315.5 179.7,318.4 190.9,328.8 202.1,327.0 213.2,330.7 224.4,332.9 235.6,334.9 246.8,336.6 257.9,339.4 269.1,341.0 280.3,343.1 291.4,344.9 302.6,347.5 313.8,348.0 325.0,349.3 336.1,350.9 347.3,347.6 358.5,355.5 369.7,353.4 380.8,354.5 392.0,352.2 403.2,353.6 414.3,350.9 425.5,350.3 436.7,350.8 447.9,352.0 459.0,349.4 470.2,350.3 481.4,351.0 492.6,355.0 503.7,356.1 514.9,349.8 526.1,355.5 537.2,349.1 548.4,352.2 559.6,351.6 570.8,356.0 581.9,356.3 593.1,355.4 604.3,353.9 615.4,350.0 626.6,343.7 637.8,343.9 649.0,342.6 660.1,345.1 671.3,347.5 682.5,342.5 693.7,341.6 704.8,341.7 716.0,339.9"><title>3-4 files, last 14 days: 90 of 335 merged PRs needed a fix</title></polyline>
-  <polyline class="line qs2" points="112.7,366.6 123.9,277.5 135.0,290.8 146.2,281.5 157.4,281.4 168.6,284.1 179.7,289.4 190.9,289.7 202.1,296.0 213.2,297.2 224.4,298.7 235.6,300.8 246.8,301.7 257.9,301.2 269.1,299.2 280.3,309.8 291.4,310.7 302.6,317.0 313.8,317.5 325.0,321.0 336.1,323.0 347.3,326.7 358.5,328.2 369.7,330.2 380.8,327.5 392.0,326.9 403.2,327.7 414.3,336.9 425.5,347.4 436.7,345.2 447.9,349.1 459.0,347.7 470.2,357.0 481.4,353.2 492.6,355.1 503.7,350.3 514.9,345.0 526.1,340.0 537.2,342.4 548.4,337.6 559.6,336.3 570.8,332.3 581.9,330.5 593.1,331.2 604.3,329.5 615.4,330.2 626.6,326.2 637.8,327.1 649.0,329.8 660.1,333.5 671.3,341.1 682.5,343.9 693.7,344.2 704.8,347.0 716.0,346.3"><title>5 files, last 14 days: 37 of 155 merged PRs needed a fix</title></polyline>
-  <polyline class="line qs4" points="68.0,302.6 79.2,318.7 90.3,306.7 101.5,278.9 112.7,273.0 123.9,274.0 135.0,277.3 146.2,280.0 157.4,282.3 168.6,278.4 179.7,276.3 190.9,274.3 202.1,274.6 213.2,272.0 224.4,274.3 235.6,270.6 246.8,271.0 257.9,280.6 269.1,289.8 280.3,291.7 291.4,289.8 302.6,287.8 313.8,283.7 325.0,284.6 336.1,286.5 347.3,292.0 358.5,298.0 369.7,312.0 380.8,303.4 392.0,290.8 403.2,280.3 414.3,278.2 425.5,271.6 436.7,266.2 447.9,265.9 459.0,263.6 470.2,265.5 481.4,271.7 492.6,277.1 503.7,273.0 514.9,263.4 526.1,253.0 537.2,265.8 548.4,286.1 559.6,297.8 570.8,283.7 581.9,275.6 593.1,275.6 604.3,266.2 615.4,275.6 626.6,282.6 637.8,300.4 649.0,290.8 660.1,290.8 671.3,278.9 682.5,322.3 693.7,319.3 704.8,326.2 716.0,332.4"><title>6 or more files (6 to 10+ and days recorded before the split), last 14 days: 24 of 79 merged PRs needed a fix</title></polyline>
-  <rect class="qs4k" x="726" y="330.4" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="337.4">6+ files 30%<tspan class="nlbl"> n=79</tspan></text>
-  <rect class="qs3k" x="726" y="348.4" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="355.4">3-4 files 27%<tspan class="nlbl"> n=335</tspan></text>
-  <rect class="qs2k" x="726" y="366.4" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="373.4">5 files 24%<tspan class="nlbl"> n=155</tspan></text>
-  <rect class="qs1k" x="726" y="384.4" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="391.4">1-2 files 13%<tspan class="nlbl"> n=277</tspan></text>
-  <text class="h2" x="24" y="445">By size, Nov 26 – Dec 9: how sure is each rate? (bar = 95% interval)</text>
+  <text class="tick" x="100.9" y="416" text-anchor="middle">Oct 15</text>
+  <text class="tick" x="177.8" y="416" text-anchor="middle">Oct 22</text>
+  <text class="tick" x="254.7" y="416" text-anchor="middle">Oct 29</text>
+  <text class="tick" x="331.6" y="416" text-anchor="middle">Nov 5</text>
+  <text class="tick" x="408.5" y="416" text-anchor="middle">Nov 12</text>
+  <text class="tick" x="485.4" y="416" text-anchor="middle">Nov 19</text>
+  <text class="tick" x="562.2" y="416" text-anchor="middle">Nov 26</text>
+  <text class="tick" x="639.1" y="416" text-anchor="middle">Dec 3</text>
+  <text class="tick" x="716.0" y="416" text-anchor="middle">Dec 10</text>
+  <polyline class="line qs1" points="79.0,397.0 90.0,338.0 100.9,341.6 111.9,357.9 122.9,361.6 133.9,359.8 144.9,358.8 155.9,359.4 166.8,355.2 177.8,356.9 188.8,357.2 199.8,354.8 210.8,353.8 221.8,353.5 232.7,353.8 243.7,355.9 254.7,356.9 265.7,356.7 276.7,358.1 287.7,359.2 298.6,359.5 309.6,359.6 320.6,361.3 331.6,361.7 342.6,362.8 353.6,366.5 364.5,368.0 375.5,369.1 386.5,370.3 397.5,368.7 408.5,367.1 419.5,368.2 430.4,366.3 441.4,366.4 452.4,367.4 463.4,368.3 474.4,368.7 485.4,368.8 496.3,367.4 507.3,366.0 518.3,364.0 529.3,365.0 540.3,363.1 551.3,363.8 562.2,364.0 573.2,365.2 584.2,365.3 595.2,365.4 606.2,364.6 617.2,364.2 628.1,364.2 639.1,364.3 650.1,364.9 661.1,365.0 672.1,368.8 683.1,367.3 694.0,366.9 705.0,368.6 716.0,371.1"><title>1-2 files, last 14 days: 33 of 271 merged PRs needed a fix</title></polyline>
+  <polyline class="line qs3" points="79.0,264.2 90.0,269.5 100.9,268.0 111.9,278.2 122.9,284.7 133.9,300.8 144.9,304.9 155.9,313.6 166.8,315.5 177.8,318.4 188.8,328.8 199.8,327.0 210.8,330.7 221.8,332.9 232.7,334.9 243.7,336.6 254.7,339.4 265.7,341.0 276.7,343.1 287.7,344.9 298.6,347.5 309.6,348.0 320.6,349.3 331.6,350.9 342.6,347.6 353.6,355.5 364.5,353.4 375.5,354.5 386.5,352.2 397.5,353.6 408.5,350.9 419.5,350.3 430.4,350.8 441.4,352.0 452.4,349.4 463.4,350.3 474.4,351.0 485.4,355.0 496.3,356.1 507.3,349.8 518.3,355.5 529.3,349.1 540.3,352.2 551.3,351.6 562.2,356.0 573.2,356.3 584.2,355.4 595.2,353.9 606.2,350.0 617.2,343.7 628.1,343.9 639.1,342.6 650.1,345.1 661.1,347.5 672.1,342.5 683.1,341.6 694.0,341.7 705.0,339.9 716.0,338.2"><title>3-4 files, last 14 days: 90 of 325 merged PRs needed a fix</title></polyline>
+  <polyline class="line qs2" points="111.9,366.6 122.9,277.5 133.9,290.8 144.9,281.5 155.9,281.4 166.8,284.1 177.8,289.4 188.8,289.7 199.8,296.0 210.8,297.2 221.8,298.7 232.7,300.8 243.7,301.7 254.7,301.2 265.7,299.2 276.7,309.8 287.7,310.7 298.6,317.0 309.6,317.5 320.6,321.0 331.6,323.0 342.6,326.7 353.6,328.2 364.5,330.2 375.5,327.5 386.5,326.9 397.5,327.7 408.5,336.9 419.5,347.4 430.4,345.2 441.4,349.1 452.4,347.7 463.4,357.0 474.4,353.2 485.4,355.1 496.3,350.3 507.3,345.0 518.3,340.0 529.3,342.4 540.3,337.6 551.3,336.3 562.2,332.3 573.2,330.5 584.2,331.2 595.2,329.5 606.2,330.2 617.2,326.2 628.1,327.1 639.1,329.8 650.1,333.5 661.1,341.1 672.1,343.9 683.1,344.2 694.0,347.0 705.0,346.3 716.0,343.5"><title>5 files, last 14 days: 37 of 147 merged PRs needed a fix</title></polyline>
+  <polyline class="line qs4" points="68.0,302.6 79.0,318.7 90.0,306.7 100.9,278.9 111.9,273.0 122.9,274.0 133.9,277.3 144.9,280.0 155.9,282.3 166.8,278.4 177.8,276.3 188.8,274.3 199.8,274.6 210.8,272.0 221.8,274.3 232.7,270.6 243.7,271.0 254.7,280.6 265.7,289.8 276.7,291.7 287.7,289.8 298.6,287.8 309.6,283.7 320.6,284.6 331.6,286.5 342.6,292.0 353.6,298.0 364.5,312.0 375.5,303.4 386.5,290.8 397.5,280.3 408.5,278.2 419.5,271.6 430.4,266.2 441.4,265.9 452.4,263.6 463.4,265.5 474.4,271.7 485.4,277.1 496.3,273.0 507.3,263.4 518.3,253.0 529.3,265.8 540.3,286.1 551.3,297.8 562.2,283.7 573.2,275.6 584.2,275.6 595.2,266.2 606.2,275.6 617.2,282.6 628.1,300.4 639.1,290.8 650.1,290.8 661.1,278.9 672.1,322.3 683.1,319.3 694.0,326.2 705.0,332.4 716.0,335.7"><title>6 or more files (6 to 10+ and days recorded before the split), last 14 days: 28 of 97 merged PRs needed a fix</title></polyline>
+  <rect class="qs4k" x="726" y="333.7" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="340.7">6+ files 29%<tspan class="nlbl"> n=97</tspan></text>
+  <rect class="qs3k" x="726" y="351.7" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="358.7">3-4 files 28%<tspan class="nlbl"> n=325</tspan></text>
+  <rect class="qs2k" x="726" y="369.7" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="376.7">5 files 25%<tspan class="nlbl"> n=147</tspan></text>
+  <rect class="qs1k" x="726" y="387.7" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="394.7">1-2 files 12%<tspan class="nlbl"> n=271</tspan></text>
+  <text class="h2" x="24" y="445">By size, Nov 27 – Dec 10: how sure is each rate? (bar = 95% interval)</text>
   <text class="tick" x="205" y="467" text-anchor="end">PRs</text>
   <text class="tick" x="265" y="467" text-anchor="end">fixed</text>
   <text class="tick" x="332" y="467" text-anchor="end">rate</text>
@@ -134,39 +134,39 @@
   <text class="tick" x="888.0" y="467" text-anchor="middle">100%</text>
   <rect class="qs1k" x="24" y="490" width="12" height="4" rx="2"/>
   <text class="lbl" x="44" y="499">1-2 files</text>
-  <text class="lbl" x="205" y="499" text-anchor="end">277</text>
-  <text class="lbl" x="265" y="499" text-anchor="end">37</text>
-  <text class="lbl" x="332" y="499" text-anchor="end">13%</text>
+  <text class="lbl" x="205" y="499" text-anchor="end">271</text>
+  <text class="lbl" x="265" y="499" text-anchor="end">33</text>
+  <text class="lbl" x="332" y="499" text-anchor="end">12%</text>
   <line class="grid" x1="430" x2="888" y1="494" y2="494"/>
-  <g><title>1-2 files: 37 of 277 needed a fix = 13% (95% interval 10-18%)</title><line class="qs1 bar" x1="475.1" x2="511.8" y1="494" y2="494"/><circle class="qs1k" cx="491.2" cy="494" r="5"/></g>
+  <g><title>1-2 files: 33 of 271 needed a fix = 12% (95% interval 9-17%)</title><line class="qs1 bar" x1="470.3" x2="506.1" y1="494" y2="494"/><circle class="qs1k" cx="485.8" cy="494" r="5"/></g>
   <rect class="qs3k" x="24" y="514" width="12" height="4" rx="2"/>
   <text class="lbl" x="44" y="523">3-4 files</text>
-  <text class="lbl" x="205" y="523" text-anchor="end">335</text>
+  <text class="lbl" x="205" y="523" text-anchor="end">325</text>
   <text class="lbl" x="265" y="523" text-anchor="end">90</text>
-  <text class="lbl" x="332" y="523" text-anchor="end">27%</text>
+  <text class="lbl" x="332" y="523" text-anchor="end">28%</text>
   <line class="grid" x1="430" x2="888" y1="518" y2="518"/>
-  <g><title>3-4 files: 90 of 335 needed a fix = 27% (95% interval 22-32%)</title><line class="qs3 bar" x1="532.6" x2="575.9" y1="518" y2="518"/><circle class="qs3k" cx="553.0" cy="518" r="5"/></g>
+  <g><title>3-4 files: 90 of 325 needed a fix = 28% (95% interval 23-33%)</title><line class="qs3 bar" x1="535.8" x2="580.2" y1="518" y2="518"/><circle class="qs3k" cx="556.8" cy="518" r="5"/></g>
   <rect class="qs2k" x="24" y="538" width="12" height="4" rx="2"/>
   <text class="lbl" x="44" y="547">5 files</text>
-  <text class="lbl" x="205" y="547" text-anchor="end">155</text>
+  <text class="lbl" x="205" y="547" text-anchor="end">147</text>
   <text class="lbl" x="265" y="547" text-anchor="end">37</text>
-  <text class="lbl" x="332" y="547" text-anchor="end">24%</text>
+  <text class="lbl" x="332" y="547" text-anchor="end">25%</text>
   <line class="grid" x1="430" x2="888" y1="542" y2="542"/>
-  <g><title>5 files: 37 of 155 needed a fix = 24% (95% interval 18-31%)</title><line class="qs2 bar" x1="511.7" x2="572.7" y1="542" y2="542"/><circle class="qs2k" cx="539.3" cy="542" r="5"/></g>
+  <g><title>5 files: 37 of 147 needed a fix = 25% (95% interval 19-33%)</title><line class="qs2 bar" x1="516.3" x2="580.0" y1="542" y2="542"/><circle class="qs2k" cx="545.3" cy="542" r="5"/></g>
   <rect class="qs4k" x="24" y="562" width="12" height="4" rx="2"/>
   <text class="lbl" x="44" y="571">6 files</text>
-  <text class="lbl" x="205" y="571" text-anchor="end">69</text>
-  <text class="lbl" x="265" y="571" text-anchor="end">18</text>
-  <text class="lbl" x="332" y="571" text-anchor="end">26%</text>
+  <text class="lbl" x="205" y="571" text-anchor="end">78</text>
+  <text class="lbl" x="265" y="571" text-anchor="end">23</text>
+  <text class="lbl" x="332" y="571" text-anchor="end">29%</text>
   <line class="grid" x1="430" x2="888" y1="566" y2="566"/>
-  <g><title>6 files: 18 of 69 needed a fix = 26% (95% interval 17-38%)</title><line class="qs4 bar" x1="508.7" x2="601.8" y1="566" y2="566"/><circle class="qs4k" cx="549.5" cy="566" r="5"/></g>
+  <g><title>6 files: 23 of 78 needed a fix = 29% (95% interval 21-40%)</title><line class="qs4 bar" x1="524.0" x2="614.9" y1="566" y2="566"/><circle class="qs4k" cx="565.1" cy="566" r="5"/></g>
   <rect class="qs5k" x="24" y="586" width="12" height="4" rx="2"/>
   <text class="lbl" x="44" y="595">7 files</text>
-  <text class="lbl" x="205" y="595" text-anchor="end">5</text>
-  <text class="lbl" x="265" y="595" text-anchor="end">3</text>
-  <text class="lbl" x="332" y="595" text-anchor="end">60%</text>
+  <text class="lbl" x="205" y="595" text-anchor="end">14</text>
+  <text class="lbl" x="265" y="595" text-anchor="end">2</text>
+  <text class="lbl" x="332" y="595" text-anchor="end">14%</text>
   <line class="grid" x1="430" x2="888" y1="590" y2="590"/>
-  <g><title>7 files: 3 of 5 needed a fix = 60% (95% interval 23-88%)</title><line class="qs5 bar" x1="535.7" x2="834.1" y1="590" y2="590"/><circle class="qs5k" cx="704.8" cy="590" r="5"/></g>
+  <g><title>7 files: 2 of 14 needed a fix = 14% (95% interval 4-40%)</title><line class="qs5 bar" x1="448.4" x2="612.9" y1="590" y2="590"/><circle class="qs5k" cx="495.4" cy="590" r="5"/></g>
   <rect class="qnk" x="24" y="610" width="12" height="4" rx="2"/>
   <text class="lbl" x="44" y="619">10+ files</text>
   <text class="lbl" x="205" y="619" text-anchor="end">3</text>
@@ -192,30 +192,30 @@
   <text class="tick" x="60" y="742.0" text-anchor="end">30</text>
   <line class="grid" x1="68" x2="716" y1="695.0" y2="695.0"/>
   <text class="tick" x="60" y="699.5" text-anchor="end">40</text>
-  <text class="tick" x="90.3" y="884" text-anchor="middle">Oct 14</text>
-  <text class="tick" x="168.6" y="884" text-anchor="middle">Oct 21</text>
-  <text class="tick" x="246.8" y="884" text-anchor="middle">Oct 28</text>
-  <text class="tick" x="325.0" y="884" text-anchor="middle">Nov 4</text>
-  <text class="tick" x="403.2" y="884" text-anchor="middle">Nov 11</text>
-  <text class="tick" x="481.4" y="884" text-anchor="middle">Nov 18</text>
-  <text class="tick" x="559.6" y="884" text-anchor="middle">Nov 25</text>
-  <text class="tick" x="637.8" y="884" text-anchor="middle">Dec 2</text>
-  <text class="tick" x="716.0" y="884" text-anchor="middle">Dec 9</text>
-  <polyline class="line qs1" points="68.0,790.0 79.2,807.6 90.3,828.3 101.5,818.2 112.7,815.5 123.9,810.6 135.0,811.7 146.2,813.7 157.4,816.2 168.6,807.9 179.7,806.0 190.9,810.7 202.1,814.6 213.2,813.9 224.4,815.1 235.6,813.6 246.8,820.4 257.9,828.1 269.1,831.0 280.3,834.6 291.4,842.2 302.6,842.3 313.8,842.7 325.0,842.0 336.1,841.6 347.3,838.8 358.5,841.1 369.7,836.4 380.8,828.6 392.0,828.7 403.2,822.8 414.3,818.8 425.5,818.9 436.7,817.9 447.9,819.5 459.0,829.9 470.2,838.2 481.4,837.1 492.6,838.2 503.7,835.5 514.9,831.8 526.1,828.0 537.2,832.7 548.4,834.1 559.6,840.4 570.8,843.4 581.9,846.0 593.1,848.4 604.3,855.2 615.4,847.4 626.6,843.3 637.8,843.1 649.0,843.5 660.1,842.1 671.3,846.1 682.5,842.2 693.7,839.1 704.8,841.3 716.0,840.5"><title>derived file not refreshed, last 7 days: 32 fix runs per 555 merged PRs</title></polyline>
-  <polyline class="line qs3" points="68.0,815.0 79.2,819.1 90.3,823.0 101.5,825.4 112.7,831.1 123.9,828.1 135.0,832.6 146.2,834.6 157.4,835.7 168.6,833.5 179.7,835.2 190.9,835.2 202.1,823.0 213.2,819.7 224.4,819.8 235.6,819.0 246.8,817.9 257.9,809.9 269.1,805.1 280.3,817.7 291.4,818.7 302.6,818.8 313.8,816.8 325.0,818.9 336.1,828.7 347.3,818.2 358.5,820.0 369.7,822.1 380.8,815.8 392.0,811.6 403.2,811.7 414.3,794.6 425.5,809.1 436.7,806.2 447.9,802.6 459.0,805.9 470.2,819.1 481.4,818.6 492.6,851.6 503.7,833.8 514.9,820.2 526.1,813.0 537.2,816.5 548.4,814.1 559.6,806.9 570.8,768.4 581.9,769.0 593.1,762.3 604.3,759.4 615.4,752.2 626.6,729.1 637.8,737.9 649.0,800.4 660.1,804.3 671.3,812.8 682.5,795.7 693.7,801.1 704.8,805.9 716.0,805.3"><title>conflict with main, last 7 days: 78 fix runs per 555 merged PRs</title></polyline>
-  <polyline class="line qs2" points="68.0,765.0 79.2,819.1 90.3,812.5 101.5,793.0 112.7,794.6 123.9,805.3 135.0,812.9 146.2,821.3 157.4,826.0 168.6,829.2 179.7,836.5 190.9,835.8 202.1,835.4 213.2,837.2 224.4,837.7 235.6,837.6 246.8,839.5 257.9,839.5 269.1,843.1 280.3,848.8 291.4,849.8 302.6,849.8 313.8,848.5 325.0,846.4 336.1,846.9 347.3,851.5 358.5,852.1 369.7,852.7 380.8,852.2 392.0,851.1 403.2,855.0 414.3,854.6 425.5,851.0 436.7,848.8 447.9,849.8 459.0,850.2 470.2,853.5 481.4,853.4 492.6,853.8 503.7,858.1 514.9,854.9 526.1,856.9 537.2,853.9 548.4,850.5 559.6,848.3 570.8,846.0 581.9,844.1 593.1,845.1 604.3,842.9 615.4,846.2 626.6,847.7 637.8,850.4 649.0,853.5 660.1,854.2 671.3,855.0 682.5,848.9 693.7,848.3 704.8,848.9 716.0,847.4"><title>broke other tests, last 7 days: 23 fix runs per 555 merged PRs</title></polyline>
-  <polyline class="line qs4" points="68.0,865.0 79.2,853.5 90.3,791.5 101.5,731.7 112.7,765.9 123.9,782.5 135.0,802.5 146.2,801.3 157.4,799.2 168.6,792.6 179.7,811.7 190.9,818.5 202.1,826.6 213.2,824.2 224.4,826.4 235.6,829.8 246.8,838.0 257.9,836.4 269.1,826.4 280.3,818.4 291.4,809.7 302.6,812.6 313.8,810.3 325.0,815.2 336.1,817.4 347.3,824.6 358.5,825.5 369.7,842.5 380.8,840.4 392.0,841.5 403.2,841.7 414.3,845.4 425.5,849.6 436.7,848.8 447.9,848.1 459.0,848.4 470.2,855.4 481.4,855.7 492.6,847.1 503.7,837.2 514.9,830.3 526.1,791.1 537.2,792.3 548.4,794.2 559.6,799.0 570.8,802.9 581.9,804.1 593.1,804.3 604.3,842.9 615.4,841.2 626.6,837.5 637.8,834.3 649.0,834.8 660.1,836.7 671.3,840.6 682.5,839.4 693.7,841.9 704.8,847.3 716.0,842.8"><title>main red / flake / infra, last 7 days: 29 fix runs per 555 merged PRs</title></polyline>
-  <polyline class="line qn" points="68.0,740.0 79.2,773.1 90.3,770.6 101.5,767.8 112.7,773.7 123.9,794.8 135.0,811.7 146.2,817.5 157.4,825.2 168.6,835.7 179.7,843.4 190.9,848.8 202.1,851.7 213.2,853.3 224.4,856.5 235.6,856.7 246.8,855.7 257.9,852.0 269.1,847.1 280.3,838.0 291.4,830.4 302.6,829.2 313.8,826.2 325.0,824.9 336.1,829.5 347.3,834.1 358.5,840.2 369.7,849.7 380.8,850.0 392.0,853.3 403.2,855.0 414.3,856.9 425.5,859.4 436.7,859.1 447.9,858.3 459.0,861.3 470.2,855.4 481.4,851.1 492.6,847.1 503.7,839.0 514.9,840.4 526.1,840.7 537.2,842.8 548.4,845.0 559.6,846.5 570.8,846.0 581.9,850.7 593.1,851.8 604.3,853.9 615.4,851.2 626.6,846.2 637.8,840.2 649.0,842.0 660.1,836.7 671.3,829.5 682.5,825.2 693.7,825.2 704.8,828.7 716.0,826.7"><title>own tests, review, other, last 7 days: 50 fix runs per 555 merged PRs</title></polyline>
-  <rect class="qs3k" x="726" y="803.3" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="810.3">conflict 14</text>
-  <rect class="qnk" x="726" y="824.7" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="831.7">other 9</text>
-  <rect class="qs1k" x="726" y="842.7" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="849.7">stale 6</text>
-  <rect class="qs4k" x="726" y="860.7" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="867.7">env 5</text>
-  <rect class="qs2k" x="726" y="878.7" width="12" height="4" rx="2"/>
-  <text class="lbl" x="744" y="885.7">collateral 4</text>
+  <text class="tick" x="100.9" y="884" text-anchor="middle">Oct 15</text>
+  <text class="tick" x="177.8" y="884" text-anchor="middle">Oct 22</text>
+  <text class="tick" x="254.7" y="884" text-anchor="middle">Oct 29</text>
+  <text class="tick" x="331.6" y="884" text-anchor="middle">Nov 5</text>
+  <text class="tick" x="408.5" y="884" text-anchor="middle">Nov 12</text>
+  <text class="tick" x="485.4" y="884" text-anchor="middle">Nov 19</text>
+  <text class="tick" x="562.2" y="884" text-anchor="middle">Nov 26</text>
+  <text class="tick" x="639.1" y="884" text-anchor="middle">Dec 3</text>
+  <text class="tick" x="716.0" y="884" text-anchor="middle">Dec 10</text>
+  <polyline class="line qs1" points="68.0,790.0 79.0,807.6 90.0,828.3 100.9,818.2 111.9,815.5 122.9,810.6 133.9,811.7 144.9,813.7 155.9,816.2 166.8,807.9 177.8,806.0 188.8,810.7 199.8,814.6 210.8,813.9 221.8,815.1 232.7,813.6 243.7,820.4 254.7,828.1 265.7,831.0 276.7,834.6 287.7,842.2 298.6,842.3 309.6,842.7 320.6,842.0 331.6,841.6 342.6,838.8 353.6,841.1 364.5,836.4 375.5,828.6 386.5,828.7 397.5,822.8 408.5,818.8 419.5,818.9 430.4,817.9 441.4,819.5 452.4,829.9 463.4,838.2 474.4,837.1 485.4,838.2 496.3,835.5 507.3,831.8 518.3,828.0 529.3,832.7 540.3,834.1 551.3,840.4 562.2,843.4 573.2,846.0 584.2,848.4 595.2,855.2 606.2,847.4 617.2,843.3 628.1,843.1 639.1,843.5 650.1,842.1 661.1,846.1 672.1,842.2 683.1,839.1 694.0,841.3 705.0,840.5 716.0,836.9"><title>derived file not refreshed, last 7 days: 36 fix runs per 544 merged PRs</title></polyline>
+  <polyline class="line qs3" points="68.0,815.0 79.0,819.1 90.0,823.0 100.9,825.4 111.9,831.1 122.9,828.1 133.9,832.6 144.9,834.6 155.9,835.7 166.8,833.5 177.8,835.2 188.8,835.2 199.8,823.0 210.8,819.7 221.8,819.8 232.7,819.0 243.7,817.9 254.7,809.9 265.7,805.1 276.7,817.7 287.7,818.7 298.6,818.8 309.6,816.8 320.6,818.9 331.6,828.7 342.6,818.2 353.6,820.0 364.5,822.1 375.5,815.8 386.5,811.6 397.5,811.7 408.5,794.6 419.5,809.1 430.4,806.2 441.4,802.6 452.4,805.9 463.4,819.1 474.4,818.6 485.4,851.6 496.3,833.8 507.3,820.2 518.3,813.0 529.3,816.5 540.3,814.1 551.3,806.9 562.2,768.4 573.2,769.0 584.2,762.3 595.2,759.4 606.2,752.2 617.2,729.1 628.1,737.9 639.1,800.4 650.1,804.3 661.1,812.8 672.1,795.7 683.1,801.1 694.0,805.9 705.0,805.3 716.0,803.3"><title>conflict with main, last 7 days: 79 fix runs per 544 merged PRs</title></polyline>
+  <polyline class="line qs2" points="68.0,765.0 79.0,819.1 90.0,812.5 100.9,793.0 111.9,794.6 122.9,805.3 133.9,812.9 144.9,821.3 155.9,826.0 166.8,829.2 177.8,836.5 188.8,835.8 199.8,835.4 210.8,837.2 221.8,837.7 232.7,837.6 243.7,839.5 254.7,839.5 265.7,843.1 276.7,848.8 287.7,849.8 298.6,849.8 309.6,848.5 320.6,846.4 331.6,846.9 342.6,851.5 353.6,852.1 364.5,852.7 375.5,852.2 386.5,851.1 397.5,855.0 408.5,854.6 419.5,851.0 430.4,848.8 441.4,849.8 452.4,850.2 463.4,853.5 474.4,853.4 485.4,853.8 496.3,858.1 507.3,854.9 518.3,856.9 529.3,853.9 540.3,850.5 551.3,848.3 562.2,846.0 573.2,844.1 584.2,845.1 595.2,842.9 606.2,846.2 617.2,847.7 628.1,850.4 639.1,853.5 650.1,854.2 661.1,855.0 672.1,848.9 683.1,848.3 694.0,848.9 705.0,847.4 716.0,846.2"><title>broke other tests, last 7 days: 24 fix runs per 544 merged PRs</title></polyline>
+  <polyline class="line qs4" points="68.0,865.0 79.0,853.5 90.0,791.5 100.9,731.7 111.9,765.9 122.9,782.5 133.9,802.5 144.9,801.3 155.9,799.2 166.8,792.6 177.8,811.7 188.8,818.5 199.8,826.6 210.8,824.2 221.8,826.4 232.7,829.8 243.7,838.0 254.7,836.4 265.7,826.4 276.7,818.4 287.7,809.7 298.6,812.6 309.6,810.3 320.6,815.2 331.6,817.4 342.6,824.6 353.6,825.5 364.5,842.5 375.5,840.4 386.5,841.5 397.5,841.7 408.5,845.4 419.5,849.6 430.4,848.8 441.4,848.1 452.4,848.4 463.4,855.4 474.4,855.7 485.4,847.1 496.3,837.2 507.3,830.3 518.3,791.1 529.3,792.3 540.3,794.2 551.3,799.0 562.2,802.9 573.2,804.1 584.2,804.3 595.2,842.9 606.2,841.2 617.2,837.5 628.1,834.3 639.1,834.8 650.1,836.7 661.1,840.6 672.1,839.4 683.1,841.9 694.0,847.3 705.0,842.8 716.0,839.2"><title>main red / flake / infra, last 7 days: 33 fix runs per 544 merged PRs</title></polyline>
+  <polyline class="line qn" points="68.0,740.0 79.0,773.1 90.0,770.6 100.9,767.8 111.9,773.7 122.9,794.8 133.9,811.7 144.9,817.5 155.9,825.2 166.8,835.7 177.8,843.4 188.8,848.8 199.8,851.7 210.8,853.3 221.8,856.5 232.7,856.7 243.7,855.7 254.7,852.0 265.7,847.1 276.7,838.0 287.7,830.4 298.6,829.2 309.6,826.2 320.6,824.9 331.6,829.5 342.6,834.1 353.6,840.2 364.5,849.7 375.5,850.0 386.5,853.3 397.5,855.0 408.5,856.9 419.5,859.4 430.4,859.1 441.4,858.3 452.4,861.3 463.4,855.4 474.4,851.1 485.4,847.1 496.3,839.0 507.3,840.4 518.3,840.7 529.3,842.8 540.3,845.0 551.3,846.5 562.2,846.0 573.2,850.7 584.2,851.8 595.2,853.9 606.2,851.2 617.2,846.2 628.1,840.2 639.1,842.0 650.1,836.7 661.1,829.5 672.1,825.2 683.1,825.2 694.0,828.7 705.0,826.7 716.0,825.2"><title>own tests, review, other, last 7 days: 51 fix runs per 544 merged PRs</title></polyline>
+  <rect class="qs3k" x="726" y="801.3" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="808.3">conflict 15</text>
+  <rect class="qnk" x="726" y="823.2" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="830.2">other 9</text>
+  <rect class="qs1k" x="726" y="841.2" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="848.2">stale 7</text>
+  <rect class="qs4k" x="726" y="859.2" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="866.2">env 6</text>
+  <rect class="qs2k" x="726" y="877.2" width="12" height="4" rx="2"/>
+  <text class="lbl" x="744" y="884.2">collateral 4</text>
   <text class="meta" x="24" y="907">Each point is the 14 days (sizes) or 7 days (causes) ending on it, fewer at the start. A size line needs 5 merged PRs in its window.</text>
   <text class="meta" x="24" y="925">n = PRs behind the last point. 6+ = 6 files and up together (each larger size is too rare for a line); the table splits them.</text>
   <text class="meta" x="24" y="943">Tiles: the last 7 days, change on the 7 before. Causes are labelled by a model from each fix run&apos;s report.</text>
