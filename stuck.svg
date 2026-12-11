@@ -62,12 +62,12 @@
   <text class="lead" x="24" y="58">2 of 7 open PRs have not moved in 6+ hours.</text>
   <text class="lead" x="24" y="77">A PR with two reasons counts under both. A cause shared by 3+ PRs is one problem, not 3.</text>
   <text class="h2" x="24" y="120">draft (CI skipped)</text>
-  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>draft (CI skipped): 1 PRs, oldest 3.0 days: #10487</title></rect>
-  <text class="meta" x="638.0" y="120">1 PRs · oldest 3.0 days</text>
+  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>draft (CI skipped): 1 PRs, oldest 3.4 days: #10487</title></rect>
+  <text class="meta" x="638.0" y="120">1 PRs · oldest 3.4 days</text>
   <text class="h2" x="24" y="146">merge conflict</text>
-  <rect class="stk-one" x="330" y="134" width="300.0" height="16" rx="3"><title>merge conflict: 1 PRs, oldest 34 h: #10676</title></rect>
-  <text class="meta" x="638.0" y="146">1 PRs · oldest 34 h</text>
-  <text class="h2" x="24" y="184">Main: no red-main issue open.</text>
-  <text class="meta" x="24" y="208">Read from the GitHub API at 2026-12-11T03:03Z; draft and dependency PRs are counted but are not failures.</text>
+  <rect class="stk-one" x="330" y="134" width="300.0" height="16" rx="3"><title>merge conflict: 1 PRs, oldest 43 h: #10676</title></rect>
+  <text class="meta" x="638.0" y="146">1 PRs · oldest 43 h</text>
+  <text class="h2" x="24" y="184">Main: 1 red-main issue(s) open, the oldest 3 h.</text>
+  <text class="meta" x="24" y="208">Read from the GitHub API at 2026-12-11T12:29Z; draft and dependency PRs are counted but are not failures.</text>
 </g>
 </svg>
