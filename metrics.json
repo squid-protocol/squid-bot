@@ -37910,23 +37910,23 @@
    "detail": {
     "bot_outcomes": {
      "failure": 1,
-     "success": 162
+     "success": 387
     },
-    "bot_runs": 291,
+    "bot_runs": 632,
     "cancel_savings": {
-     "cancelled": 96,
-     "saved_min_est": 1022,
+     "cancelled": 167,
+     "saved_min_est": 1505,
      "unpriced": 0,
-     "wall_min": 4055
+     "wall_min": 7536
     },
     "ci_changes": [],
     "est_method": "ratio-v2",
-    "population": 616,
+    "population": 1352,
     "reruns": {
-     "attempts": 24,
+     "attempts": 49,
      "by_workflow": {
       "CICS Crucible": [
-       3,
+       5,
        0,
        0
       ],
@@ -37936,33 +37936,38 @@
        0
       ],
       "Det Sweep": [
-       4,
+       9,
        0,
        1
       ],
       "Equivalence E2E": [
-       2,
+       7,
        0,
        1
       ],
       "GitGalaxy Smoke Tests": [
-       4,
+       11,
        0,
        1
       ],
       "Mainframe Ground Truth": [
-       5,
+       11,
        0,
        1
       ]
      },
      "failed_again": 0,
-     "passed": 20,
-     "runs": 24
+     "passed": 45,
+     "runs": 49
     },
-    "runner_min_ci": 7168,
-    "runner_min_est": 6793,
+    "runner_min_ci": 6296,
+    "runner_min_est": 13695,
     "sample": {
+     "48903992983": {
+      "m": 0.0,
+      "o": "main",
+      "w": []
+     },
      "48904116005": {
       "m": 0.45,
       "o": "main",
@@ -37984,6 +37989,20 @@
       "o": "main",
       "w": [
        1.82
+      ]
+     },
+     "48905525372": {
+      "m": 0.8,
+      "o": "main",
+      "w": [
+       0.17
+      ]
+     },
+     "48905543572": {
+      "m": 0.27,
+      "o": "main",
+      "w": [
+       0.1
       ]
      },
      "48905615869": {
@@ -38011,6 +38030,13 @@
       "m": 0.0,
       "o": "main",
       "w": []
+     },
+     "48906898697": {
+      "m": 3.67,
+      "o": "main",
+      "w": [
+       0.03
+      ]
      },
      "48906923534": {
       "m": 0.73,
@@ -38048,6 +38074,13 @@
        17.3
       ]
      },
+     "48906976631": {
+      "m": 0.25,
+      "o": "bot",
+      "w": [
+       0.02
+      ]
+     },
      "48906983297": {
       "m": 0.3,
       "o": "bot",
@@ -38062,6 +38095,16 @@
        0.03
       ]
      },
+     "48907114372": {
+      "m": 0.0,
+      "o": "main",
+      "w": []
+     },
+     "48907194243": {
+      "m": 0.0,
+      "o": "main",
+      "w": []
+     },
      "48907220968": {
       "m": 27.95,
       "o": "bot",
@@ -38073,6 +38116,13 @@
        4.55,
        9.78,
        3.85
+      ]
+     },
+     "48907248155": {
+      "m": 0.18,
+      "o": "bot",
+      "w": [
+       1.55
       ]
      },
      "48907248213": {
@@ -38108,12 +38158,33 @@
        15.23
       ]
      },
+     "48907797094": {
+      "m": 0.0,
+      "o": "main",
+      "w": []
+     },
      "48907938879": {
       "m": 3.83,
       "o": "bot",
       "w": [
        5.73,
        4.0
+      ]
+     },
+     "48907938895": {
+      "m": 7.55,
+      "o": "bot",
+      "w": [
+       9.47
+      ]
+     },
+     "48907938906": {
+      "m": 1.42,
+      "o": "bot",
+      "w": [
+       17.43,
+       18.93,
+       1.42
       ]
      },
      "48907939015": {
@@ -38132,11 +38203,25 @@
        0.28
       ]
      },
+     "48907940355": {
+      "m": 0.73,
+      "o": "bot",
+      "w": [
+       20.92
+      ]
+     },
      "48908034547": {
       "m": 0.87,
       "o": "main",
       "w": [
        10.67
+      ]
+     },
+     "48908034555": {
+      "m": 3.55,
+      "o": "main",
+      "w": [
+       1.35
       ]
      },
      "48908034615": {
@@ -38153,6 +38238,14 @@
       "w": [
        11.45,
        9.63
+      ]
+     },
+     "48908034670": {
+      "m": 14.17,
+      "o": "main",
+      "w": [
+       10.28,
+       0.85
       ]
      },
      "48908090496": {
@@ -38184,10 +38277,58 @@
        13.25
       ]
      },
+     "48910677373": {
+      "m": 0.6,
+      "o": "bot",
+      "w": [
+       24.55
+      ]
+     },
      "48911445289": {
       "m": 0.0,
       "o": "bot",
       "w": []
+     },
+     "48911795398": {
+      "m": 77.45,
+      "o": "bot",
+      "w": [
+       13.73,
+       4.43,
+       8.52,
+       3.13,
+       4.1,
+       6.17,
+       7.75,
+       5.42,
+       6.22,
+       0.03
+      ]
+     },
+     "48911892884": {
+      "m": 0.65,
+      "o": "bot",
+      "w": [
+       17.4
+      ]
+     },
+     "48914323823": {
+      "m": 1.35,
+      "o": "main",
+      "w": [
+       1.97
+      ]
+     },
+     "48914450634": {
+      "m": 6.87,
+      "o": "bot",
+      "w": [
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03
+      ]
      },
      "48914482402": {
       "m": 0.0,
@@ -38198,6 +38339,37 @@
       "m": 0.0,
       "o": "main",
       "w": []
+     },
+     "48914631329": {
+      "m": 453.82,
+      "o": "bot",
+      "w": [
+       1.02,
+       11.65,
+       2.55,
+       0.87,
+       2.0,
+       3.0,
+       2.5,
+       1.72,
+       2.73,
+       7.33,
+       0.32,
+       22.82,
+       3.25,
+       2.53,
+       3.77,
+       0.12,
+       3.02,
+       41.67,
+       3.12,
+       40.22,
+       2.65,
+       39.85,
+       28.82,
+       25.35,
+       3.58
+      ]
      },
      "48914648418": {
       "m": 0.5,
@@ -38234,10 +38406,26 @@
        1.18
       ]
      },
+     "48915154595": {
+      "m": 0.82,
+      "o": "bot",
+      "w": [
+       0.07
+      ]
+     },
      "48915186617": {
       "m": 0.0,
       "o": "main",
       "w": []
+     },
+     "48915223740": {
+      "m": 0.42,
+      "o": "main",
+      "w": [
+       1.03,
+       0.65,
+       1.2
+      ]
      },
      "48915838861": {
       "m": 0.8,
@@ -38251,6 +38439,20 @@
       "o": "main",
       "w": [
        0.03
+      ]
+     },
+     "48916469141": {
+      "m": 5.37,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48916469153": {
+      "m": 1.22,
+      "o": "main",
+      "w": [
+       0.02
       ]
      },
      "48916469172": {
@@ -38291,6 +38493,11 @@
        0.67,
        0.02
       ]
+     },
+     "48918216044": {
+      "m": 0.0,
+      "o": "bot",
+      "w": []
      },
      "48918216048": {
       "m": 21.62,
@@ -38346,6 +38553,20 @@
        12.37
       ]
      },
+     "48918549982": {
+      "m": 2.8,
+      "o": "bot",
+      "w": [
+       11.55
+      ]
+     },
+     "48919219913": {
+      "m": 1.6,
+      "o": "main",
+      "w": [
+       2.68
+      ]
+     },
      "48919378482": {
       "m": 0.33,
       "o": "main",
@@ -38374,6 +38595,27 @@
        0.03
       ]
      },
+     "48921804814": {
+      "m": 2.45,
+      "o": "bot",
+      "w": [
+       0.03
+      ]
+     },
+     "48921804825": {
+      "m": 0.53,
+      "o": "bot",
+      "w": [
+       0.03
+      ]
+     },
+     "48921930708": {
+      "m": 7.62,
+      "o": "bot",
+      "w": [
+       0.03
+      ]
+     },
      "48921931112": {
       "m": 8.22,
       "o": "bot",
@@ -38385,81 +38627,459 @@
        1.83,
        1.87
       ]
+     },
+     "48922466358": {
+      "m": 4.3,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48923311986": {
+      "m": 6.23,
+      "o": "bot",
+      "w": [
+       0.03
+      ]
+     },
+     "48923423652": {
+      "m": 1.2,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48923745303": {
+      "m": 1.15,
+      "o": "main",
+      "w": [
+       0.02
+      ]
+     },
+     "48924156384": {
+      "m": 0.33,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48924156390": {
+      "m": 9.58,
+      "o": "main",
+      "w": [
+       0.02,
+       0.03
+      ]
+     },
+     "48924156514": {
+      "m": 11.12,
+      "o": "main",
+      "w": [
+       0.03,
+       0.02,
+       0.03,
+       0.02,
+       0.03,
+       0.02
+      ]
+     },
+     "48924788717": {
+      "m": 1.63,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48925293750": {
+      "m": 31.1,
+      "o": "bot",
+      "w": [
+       0.02,
+       0.03,
+       0.03
+      ]
+     },
+     "48925523328": {
+      "m": 1.4,
+      "o": "bot",
+      "w": [
+       0.03
+      ]
+     },
+     "48925682760": {
+      "m": 4.55,
+      "o": "bot",
+      "w": [
+       0.38
+      ]
+     },
+     "48929699051": {
+      "m": 0.8,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48930208953": {
+      "m": 0.28,
+      "o": "bot",
+      "w": [
+       0.03
+      ]
+     },
+     "48930240871": {
+      "m": 0.62,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48930837621": {
+      "m": 0.38,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48931244139": {
+      "m": 1.13,
+      "o": "main",
+      "w": [
+       0.68
+      ]
+     },
+     "48931353311": {
+      "m": 0.35,
+      "o": "main",
+      "w": [
+       0.4
+      ]
+     },
+     "48934220865": {
+      "m": 4.93,
+      "o": "main",
+      "w": [
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.02
+      ]
+     },
+     "48938874316": {
+      "m": 0.53,
+      "o": "main",
+      "w": [
+       0.03,
+       0.02
+      ]
+     },
+     "48941928444": {
+      "m": 15.78,
+      "o": "bot",
+      "w": [
+       0.03,
+       0.05,
+       0.03,
+       0.03,
+       0.03
+      ]
+     },
+     "48943014266": {
+      "m": 19.53,
+      "o": "bot",
+      "w": [
+       0.03,
+       0.03,
+       0.03,
+       0.02,
+       0.02
+      ]
+     },
+     "48944855930": {
+      "m": 5.47,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48944872036": {
+      "m": 2.68,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48945041950": {
+      "m": 9.53,
+      "o": "bot",
+      "w": [
+       0.02
+      ]
+     },
+     "48948906289": {
+      "m": 0.5,
+      "o": "main",
+      "w": [
+       0.02
+      ]
+     },
+     "48949408549": {
+      "m": 0.32,
+      "o": "main",
+      "w": [
+       0.02
+      ]
+     },
+     "48953222562": {
+      "m": 27.12,
+      "o": "bot",
+      "w": [
+       0.03,
+       0.02,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.22
+      ]
+     },
+     "48954494456": {
+      "m": 131.47,
+      "o": "bot",
+      "w": [
+       0.02,
+       0.02,
+       0.05,
+       0.03,
+       0.02,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.05,
+       0.03
+      ]
+     },
+     "48954494506": {
+      "m": 0.48,
+      "o": "bot",
+      "w": [
+       1.03
+      ]
+     },
+     "48954946012": {
+      "m": 0.65,
+      "o": "bot",
+      "w": [
+       0.87
+      ]
+     },
+     "48954948177": {
+      "m": 0.68,
+      "o": "bot",
+      "w": [
+       1.35
+      ]
+     },
+     "48958973725": {
+      "m": 6.53,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48959715953": {
+      "m": 25.85,
+      "o": "bot",
+      "w": [
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       3.02
+      ]
+     },
+     "48959718212": {
+      "m": 0.28,
+      "o": "main",
+      "w": [
+       0.02
+      ]
+     },
+     "48959718244": {
+      "m": 17.8,
+      "o": "main",
+      "w": [
+       0.02,
+       0.05,
+       0.27,
+       0.12,
+       4.62,
+       5.6,
+       3.3
+      ]
+     },
+     "48959980968": {
+      "m": 2.68,
+      "o": "bot",
+      "w": [
+       2.07
+      ]
+     },
+     "48959981134": {
+      "m": 7.85,
+      "o": "bot",
+      "w": [
+       2.53,
+       6.5,
+       4.77,
+       6.75,
+       7.0,
+       6.88
+      ]
+     },
+     "48961615996": {
+      "m": 0.27,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48961758799": {
+      "m": 0.35,
+      "o": "main",
+      "w": [
+       0.05
+      ]
+     },
+     "48962271328": {
+      "m": 15.17,
+      "o": "main",
+      "w": [
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03,
+       0.03
+      ]
+     },
+     "48962782366": {
+      "m": 0.65,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48962786688": {
+      "m": 0.35,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48972757709": {
+      "m": 0.9,
+      "o": "main",
+      "w": [
+       0.03
+      ]
+     },
+     "48973496295": {
+      "m": 1.83,
+      "o": "bot",
+      "w": [
+       0.02
+      ]
      }
     },
-    "sample_target": 31,
+    "sample_target": 68,
     "sampled_min_by_origin": {
-     "bot": 5911.6,
-     "main": 881.2
+     "bot": 12251.2,
+     "main": 1444.0
     },
     "sampled_min_by_workflow": {
-     "Archetype Validation": 60.7,
-     "CI cap report": 12.2,
-     "CI shepherd (label events)": 109.3,
-     "CI shepherd (reconcile)": 59.2,
-     "CICS Crucible": 356.9,
-     "Call Graph Accuracy Audit": 125.2,
-     "Call Resolution History": 27.1,
-     "CodeQL Security Scan": 136.8,
-     "DOOM-rosetta": 173.8,
-     "Deploy Museum of Code Docs": 77.3,
-     "Det Sweep": 487.1,
-     "Detection Accuracy Audit": 75.2,
-     "Equivalence E2E": 645.2,
-     "Estate Crucible": 1.2,
-     "Evidence Pages": 1.4,
-     "Family Validity Refresh": 23.2,
-     "Full Suite Gate (All OS x Python)": 394.3,
-     "Generated Docs": 141.1,
-     "Generated Java Base Generation": 109.5,
-     "Generated Java Compiles": 117.0,
-     "GitGalaxy Smoke Tests": 932.8,
-     "GitGalaxy Zero-Trust Pipeline": 199.5,
-     "Golden Crucible Resilience Test": 95.1,
-     "Graph Accuracy Audit": 341.0,
-     "Graph Comparison History": 107.7,
-     "Main Watch": 94.9,
-     "Mainframe Ground Truth": 771.9,
-     "Muninn Security Scan": 98.9,
-     "Mypy Audit": 74.2,
-     "OS Smoke Grid": 2.4,
-     "Ports Compile": 153.2,
-     "Referee panel": 46.4,
-     "Ruff Audit": 77.2,
-     "Small Audits": 104.0,
-     "Tree-sitter Accuracy Audit": 136.3,
-     "Tree-sitter Accuracy History": 88.0,
-     "Tri-Comparison Audit": 89.5,
-     "Tri-Comparison History": 58.4,
-     "pages build and deployment": 36.2,
-     "post-merge": 49.9,
-     "rosetta-audit": 101.6
+     "Archetype Validation": 196.9,
+     "CI cap report": 17.8,
+     "CI shepherd (label events)": 67.8,
+     "CI shepherd (reconcile)": 166.6,
+     "CICS Crucible": 700.0,
+     "Call Graph Accuracy Audit": 183.4,
+     "Call Resolution History": 54.8,
+     "CodeQL Security Scan": 130.5,
+     "Crucible Path Independence": 26.3,
+     "DOOM-rosetta": 254.6,
+     "Deploy Museum of Code Docs": 201.7,
+     "Det Sweep": 2008.7,
+     "Detection Accuracy Audit": 110.2,
+     "Equivalence E2E": 1391.9,
+     "Estate Crucible": 3.0,
+     "Evidence Pages": 2.0,
+     "Fact Cross-check": 30.5,
+     "Family Validity Refresh": 36.1,
+     "Flake history (refresh)": 15.5,
+     "Full Suite Gate (All OS x Python)": 1671.5,
+     "Generated Docs": 45.6,
+     "Generated Java Base Generation": 311.8,
+     "Generated Java Compiles": 322.1,
+     "GitGalaxy Smoke Tests": 1947.4,
+     "GitGalaxy Zero-Trust Pipeline": 193.8,
+     "Golden Crucible Resilience Test": 139.3,
+     "Graph Accuracy Audit": 499.5,
+     "Graph Comparison History": 207.5,
+     "Main Watch": 18.1,
+     "Mainframe Ground Truth": 1011.6,
+     "Muninn Security Scan": 57.0,
+     "Mypy Audit": 67.0,
+     "OS Smoke Grid": 9.6,
+     "Ports Compile": 509.8,
+     "Referee panel": 68.0,
+     "Ruff Audit": 5.5,
+     "Small Audits": 75.7,
+     "Solver check (stated infeasible outcomes)": 3.4,
+     "Tree-sitter Accuracy Audit": 239.9,
+     "Tree-sitter Accuracy History": 151.7,
+     "Tri-Comparison Audit": 131.1,
+     "Tri-Comparison History": 104.7,
+     "pages build and deployment": 126.0,
+     "post-merge": 10.7,
+     "rosetta-audit": 156.5,
+     "unicode-gauntlet": 12.0
     },
-    "sampled_runs": 52,
-    "wait_median": 2.4,
-    "wait_p90": 11.4
+    "sampled_runs": 126,
+    "wait_median": 0.57,
+    "wait_p90": 9.78
    },
-   "merged": 9,
+   "merged": 28,
    "merged_by_class": {
     "agent": 1,
     "automation": 0,
-    "bot": 8,
+    "bot": 27,
     "other": 0
    },
    "merged_by_repo": {
-    "squid-protocol/gitgalaxy": 9
+    "squid-protocol/gitgalaxy": 28
    },
    "merged_scope": "org",
    "runs": {
-    "cancelled": 190,
-    "failure": 8,
-    "skipped": 133,
-    "success": 403,
-    "total": 757
+    "cancelled": 285,
+    "failure": 11,
+    "skipped": 406,
+    "success": 1055,
+    "total": 1760
    }
   }
  },
- "open_prs": 7,
+ "open_prs": 5,
  "repo": "squid-protocol/gitgalaxy",
  "scorecard": {
   "days": {
@@ -44682,8 +45302,8 @@
      "owner": 26
     },
     "red_main": 4,
-    "red_main_h_median": 1.3,
-    "red_main_open": 1,
+    "red_main_h_median": 3.3,
+    "red_main_open": 0,
     "resolve_h_median": 4.2,
     "resolved": 12,
     "resolved_by_bot": 6,
@@ -44775,10 +45395,10 @@
        "19": 25,
        "20": 11,
        "21": 28,
-       "22": 19,
-       "23": 35
+       "22": 18,
+       "23": 34
       },
-      "total": 802
+      "total": 800
      },
      "squid-shepherd": {
       "busiest_hour": 2,
@@ -44822,20 +45442,21 @@
     }
    },
    "2026-12-12": {
-    "closed": 2,
+    "closed": 6,
     "not_planned": 0,
     "opened": 1,
     "opened_by_origin": {
      "automation": 1
     },
     "red_main": 1,
-    "red_main_h_median": null,
-    "red_main_open": 1,
-    "resolve_h_median": 50.3,
-    "resolved": 2,
-    "resolved_by_bot": 2,
+    "red_main_h_median": 2.9,
+    "red_main_open": 0,
+    "resolve_h_median": 11.9,
+    "resolved": 6,
+    "resolved_by_bot": 6,
     "resolved_by_origin": {
-     "owner": 2
+     "automation": 2,
+     "owner": 4
     },
     "writes": {
      "github-actions": {
@@ -44848,13 +45469,20 @@
      },
      "github-actions[bot]": {
       "busiest_hour": 3,
-      "busiest_minute": 1,
+      "busiest_minute": 2,
       "hours": {
        "00": 2,
        "01": 1,
-       "02": 3
+       "02": 3,
+       "03": 2,
+       "04": 2,
+       "05": 2,
+       "06": 2,
+       "07": 2,
+       "08": 2,
+       "09": 1
       },
-      "total": 6
+      "total": 19
      },
      "squid-protocol": {
       "busiest_hour": 29,
@@ -44862,9 +45490,18 @@
       "hours": {
        "00": 29,
        "01": 13,
-       "02": 12
+       "02": 10,
+       "03": 14,
+       "04": 18,
+       "05": 1,
+       "06": 21,
+       "07": 10,
+       "08": 24,
+       "09": 6,
+       "10": 1,
+       "12": 7
       },
-      "total": 54
+      "total": 154
      },
      "squid-shepherd[bot]": {
       "busiest_hour": 64,
@@ -44872,23 +45509,32 @@
       "hours": {
        "00": 64,
        "01": 59,
-       "02": 25
+       "02": 25,
+       "03": 30,
+       "04": 21,
+       "05": 5,
+       "06": 8,
+       "07": 18,
+       "08": 22,
+       "09": 10,
+       "10": 3,
+       "12": 8
       },
-      "total": 148
+      "total": 273
      }
     }
    }
   },
-  "open_at": "2026-12-12T03:02Z",
-  "open_now": 176
+  "open_at": "2026-12-12T12:35Z",
+  "open_now": 172
  },
  "stuck": {
-  "at": "2026-12-12T03:02Z",
+  "at": "2026-12-12T12:35Z",
   "causes": [
    {
     "cause": "draft (CI skipped)",
     "count": 2,
-    "oldest_h": 96.6,
+    "oldest_h": 106.1,
     "prs": [
      10487,
      10928
@@ -44898,7 +45544,7 @@
    {
     "cause": "full-suite",
     "count": 1,
-    "oldest_h": 8.5,
+    "oldest_h": 18.0,
     "prs": [
      10934
     ],
@@ -44907,7 +45553,7 @@
    {
     "cause": "full-suite part 1/6",
     "count": 1,
-    "oldest_h": 8.5,
+    "oldest_h": 18.0,
     "prs": [
      10934
     ],
@@ -44916,23 +45562,20 @@
    {
     "cause": "full-suite part 2/6",
     "count": 1,
-    "oldest_h": 8.5,
+    "oldest_h": 18.0,
     "prs": [
      10934
     ],
     "shared": false
    }
   ],
-  "open": 7,
+  "open": 5,
   "red_main": {
-   "count": 2,
-   "oldest_h": 5.5,
-   "titles": [
-    "main is red: CI cap report",
-    "main is red: Full Suite Gate (All OS x Python)"
-   ]
+   "count": 0,
+   "oldest_h": 0.0,
+   "titles": []
   },
   "stuck": 3
  },
- "updated": "2026-12-12T03:02Z"
+ "updated": "2026-12-12T12:35Z"
 }
