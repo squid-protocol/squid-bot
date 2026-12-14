@@ -59,33 +59,33 @@
 <g class="root">
   <rect class="bg" x="0.5" y="0.5" width="919" height="385" rx="10"/>
   <text class="h1" x="24" y="36">squid-protocol/gitgalaxy: what is stuck right now</text>
-  <text class="lead" x="24" y="58">4 of 9 open PRs have not moved in 6+ hours.</text>
+  <text class="lead" x="24" y="58">6 of 7 open PRs have not moved in 6+ hours.</text>
   <text class="lead" x="24" y="77">A PR with two reasons counts under both. A cause shared by 3+ PRs is one problem, not 3.</text>
   <text class="h2" x="24" y="120">draft (CI skipped)</text>
-  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>draft (CI skipped): 1 PRs, oldest 6.0 days: #10487</title></rect>
-  <text class="meta" x="638.0" y="120">1 PRs · oldest 6.0 days</text>
-  <text class="h2" x="24" y="146">shepherd needs-fix</text>
-  <rect class="stk-one" x="330" y="134" width="300.0" height="16" rx="3"><title>shepherd needs-fix: 1 PRs, oldest 9 h: #11024</title></rect>
-  <text class="meta" x="638.0" y="146">1 PRs · oldest 9 h</text>
+  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>draft (CI skipped): 2 PRs, oldest 6.4 days: #10487, #11024</title></rect>
+  <text class="meta" x="638.0" y="120">2 PRs · oldest 6.4 days</text>
+  <text class="h2" x="24" y="146">merge conflict</text>
+  <rect class="stk-one" x="330" y="134" width="300.0" height="16" rx="3"><title>merge conflict: 2 PRs, oldest 16 h: #11030, #11038</title></rect>
+  <text class="meta" x="638.0" y="146">2 PRs · oldest 16 h</text>
   <text class="h2" x="24" y="172">Small audits</text>
-  <rect class="stk-one" x="330" y="160" width="300.0" height="16" rx="3"><title>Small audits: 1 PRs, oldest 8 h: #11025</title></rect>
-  <text class="meta" x="638.0" y="172">1 PRs · oldest 8 h</text>
+  <rect class="stk-one" x="330" y="160" width="150.0" height="16" rx="3"><title>Small audits: 1 PRs, oldest 17 h: #11025</title></rect>
+  <text class="meta" x="488.0" y="172">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="198">crucible-audit</text>
-  <rect class="stk-one" x="330" y="186" width="300.0" height="16" rx="3"><title>crucible-audit: 1 PRs, oldest 8 h: #11026</title></rect>
-  <text class="meta" x="638.0" y="198">1 PRs · oldest 8 h</text>
+  <rect class="stk-one" x="330" y="186" width="150.0" height="16" rx="3"><title>crucible-audit: 1 PRs, oldest 17 h: #11026</title></rect>
+  <text class="meta" x="488.0" y="198">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="224">full-suite</text>
-  <rect class="stk-one" x="330" y="212" width="300.0" height="16" rx="3"><title>full-suite: 1 PRs, oldest 8 h: #11025</title></rect>
-  <text class="meta" x="638.0" y="224">1 PRs · oldest 8 h</text>
+  <rect class="stk-one" x="330" y="212" width="150.0" height="16" rx="3"><title>full-suite: 1 PRs, oldest 17 h: #11025</title></rect>
+  <text class="meta" x="488.0" y="224">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="250">full-suite part 1/6</text>
-  <rect class="stk-one" x="330" y="238" width="300.0" height="16" rx="3"><title>full-suite part 1/6: 1 PRs, oldest 8 h: #11025</title></rect>
-  <text class="meta" x="638.0" y="250">1 PRs · oldest 8 h</text>
+  <rect class="stk-one" x="330" y="238" width="150.0" height="16" rx="3"><title>full-suite part 1/6: 1 PRs, oldest 17 h: #11025</title></rect>
+  <text class="meta" x="488.0" y="250">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="276">mypy-audit</text>
-  <rect class="stk-one" x="330" y="264" width="300.0" height="16" rx="3"><title>mypy-audit: 1 PRs, oldest 8 h: #11025</title></rect>
-  <text class="meta" x="638.0" y="276">1 PRs · oldest 8 h</text>
+  <rect class="stk-one" x="330" y="264" width="150.0" height="16" rx="3"><title>mypy-audit: 1 PRs, oldest 17 h: #11025</title></rect>
+  <text class="meta" x="488.0" y="276">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="302">ruff-audit</text>
-  <rect class="stk-one" x="330" y="290" width="300.0" height="16" rx="3"><title>ruff-audit: 1 PRs, oldest 8 h: #11025</title></rect>
-  <text class="meta" x="638.0" y="302">1 PRs · oldest 8 h</text>
-  <text class="h2" x="24" y="340">Main: 1 red-main issue(s) open, the oldest 22 h.</text>
-  <text class="meta" x="24" y="364">Read from the GitHub API at 2026-12-14T01:26Z; draft and dependency PRs are counted but are not failures.</text>
+  <rect class="stk-one" x="330" y="290" width="150.0" height="16" rx="3"><title>ruff-audit: 1 PRs, oldest 17 h: #11025</title></rect>
+  <text class="meta" x="488.0" y="302">1 PRs · oldest 17 h</text>
+  <text class="h2" x="24" y="340">Main: no red-main issue open.</text>
+  <text class="meta" x="24" y="364">Read from the GitHub API at 2026-12-14T11:05Z; draft and dependency PRs are counted but are not failures.</text>
 </g>
 </svg>
