@@ -59,9 +59,9 @@
 <g class="root">
   <rect class="bg" x="0.5" y="0.5" width="919" height="177" rx="10"/>
   <text class="h1" x="24" y="36">squid-protocol/gitgalaxy: what is stuck right now</text>
-  <text class="lead" x="24" y="58">None of the 4 open PRs is stuck.</text>
+  <text class="lead" x="24" y="58">None of the 7 open PRs is stuck.</text>
   <text class="lead" x="24" y="77">A PR with two reasons counts under both. A cause shared by 3+ PRs is one problem, not 3.</text>
   <text class="h2" x="24" y="132">Main: no red-main issue open.</text>
-  <text class="meta" x="24" y="156">Read from the GitHub API at 2026-12-17T03:43Z; draft and dependency PRs are counted but are not failures.</text>
+  <text class="meta" x="24" y="156">Read from the GitHub API at 2026-12-17T22:39Z; draft and dependency PRs are counted but are not failures.</text>
 </g>
 </svg>
