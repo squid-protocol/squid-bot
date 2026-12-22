@@ -10474,11 +10474,11 @@
    },
    "hosts": 2,
    "idle_blockers": {
-    "#8709": 2,
     "#8711": 5,
     "#8732": 2,
     "#8734": 5,
-    "#8743": 3
+    "#8743": 3,
+    "#8793": 2
    },
    "idle_causes": {
     "blocked": 15,
@@ -18994,6 +18994,277 @@
     "pr_fix": 3.52,
     "precheck_retry": 2.72,
     "send_back": 5.83
+   }
+  },
+  "2026-12-21": {
+   "api": {
+    "churn_by_caller": {
+     "adopt_orphan_prs": 195,
+     "ci_occupancy": 1148,
+     "ci_profile_sample": 252,
+     "ci_queue": 195,
+     "cmd_pr": 271,
+     "gh_json_etag": 496,
+     "red_main_issues": 195,
+     "tend_bot_prs": 207
+    },
+    "churn_calls": 4714,
+    "churn_writes": 371,
+    "churn_writes_busiest_hour": 37,
+    "peak_hour": 232,
+    "readings": 194,
+    "readings_at_zero": 0,
+    "used_by_hour": {
+     "02": 60,
+     "03": 232,
+     "04": 182,
+     "05": 113,
+     "06": 80,
+     "07": 106,
+     "08": 93,
+     "09": 97,
+     "10": 147,
+     "11": 141,
+     "12": 83,
+     "14": 119,
+     "15": 49,
+     "17": 84,
+     "18": 85,
+     "19": 100,
+     "20": 74,
+     "21": 111,
+     "22": 159,
+     "23": 40
+    },
+    "worker_calls": 359,
+    "worker_top_runs": {
+     "worker:11410-20261221T2239Z": 14,
+     "worker:11412-20261221T2257Z": 11,
+     "worker:11612-20261221T0451Z": 17,
+     "worker:11612-20261221T2017Z": 11,
+     "worker:11624-20261221T0257Z": 11
+    },
+    "worker_writes": 54
+   },
+   "churn_merged": 39,
+   "ci_busy_hours": 11.65,
+   "first_pass": {
+    "first_pass": 32,
+    "merged": 39
+   },
+   "holds": {
+    "pace": 0,
+    "paused": 0,
+    "prs-need-work": 0
+   },
+   "idle_blockers": {
+    "#11647": 2,
+    "#11653": 2,
+    "#11699": 5,
+    "#11701": 4,
+    "#11702": 4
+   },
+   "idle_causes": {
+    "blocked": 10,
+    "ci-admission": 19,
+    "empty": 2,
+    "off-focus": 4,
+    "wait": 12
+   },
+   "idle_hours": 2.43,
+   "idle_ticks": 30,
+   "items_done": 3,
+   "limits": {
+    "hosts": 1,
+    "hours": {
+     "00": {
+      "unknown": 60
+     },
+     "01": {
+      "unknown": 60
+     },
+     "02": {
+      "unknown": 60
+     },
+     "03": {
+      "code-gen": 33,
+      "unknown": 27
+     },
+     "04": {
+      "ci": 16,
+      "code-gen": 14,
+      "no-work": 7,
+      "unknown": 23
+     },
+     "05": {
+      "code-gen": 21,
+      "no-work": 15,
+      "unknown": 24
+     },
+     "06": {
+      "no-work": 11,
+      "unknown": 49
+     },
+     "07": {
+      "ci": 11,
+      "code-gen": 9,
+      "no-work": 11,
+      "unknown": 29
+     },
+     "08": {
+      "ci": 29,
+      "code-gen": 12,
+      "unknown": 19
+     },
+     "09": {
+      "code-gen": 42,
+      "no-work": 6,
+      "unknown": 12
+     },
+     "10": {
+      "box": 21,
+      "code-gen": 16,
+      "unknown": 23
+     },
+     "11": {
+      "box": 18,
+      "ci": 17,
+      "no-work": 11,
+      "unknown": 14
+     },
+     "12": {
+      "box": 17,
+      "code-gen": 12,
+      "no-work": 13,
+      "unknown": 18
+     },
+     "13": {
+      "box": 11,
+      "code-gen": 5,
+      "unknown": 44
+     },
+     "14": {
+      "unknown": 60
+     },
+     "15": {
+      "box": 8,
+      "code-gen": 49,
+      "unknown": 3
+     },
+     "16": {
+      "code-gen": 5,
+      "unknown": 55
+     },
+     "17": {
+      "unknown": 60
+     },
+     "18": {
+      "ci": 30,
+      "code-gen": 11,
+      "no-work": 10,
+      "unknown": 9
+     },
+     "19": {
+      "box": 11,
+      "ci": 11,
+      "no-work": 13,
+      "unknown": 25
+     },
+     "20": {
+      "code-gen": 25,
+      "unknown": 35
+     },
+     "21": {
+      "code-gen": 27,
+      "unknown": 33
+     },
+     "22": {
+      "ci": 11,
+      "code-gen": 29,
+      "unknown": 20
+     },
+     "23": {
+      "ci": 27,
+      "code-gen": 26,
+      "unknown": 7
+     }
+    },
+    "minutes": {
+     "box": 86,
+     "ci": 152,
+     "code-gen": 336,
+     "no-work": 97,
+     "unknown": 769
+    }
+   },
+   "loop_runs": 26,
+   "loops_per_merged_pr": 0.67,
+   "max_workers": 3,
+   "new_work_share": 0.743,
+   "paused_hours": 0.0,
+   "pr_open_to_merge_h_median": 0.6,
+   "precheck": {
+    "failed_again": 1,
+    "passed": 36,
+    "sent_back": 3
+   },
+   "quality": {
+    "by_size": {
+     "1-2": {
+      "fixed": 0,
+      "merged": 19
+     },
+     "10+": {
+      "fixed": 0,
+      "merged": 0
+     },
+     "3-4": {
+      "fixed": 2,
+      "merged": 8
+     },
+     "5": {
+      "fixed": 1,
+      "merged": 4
+     },
+     "6": {
+      "fixed": 1,
+      "merged": 3
+     },
+     "7": {
+      "fixed": 1,
+      "merged": 3
+     },
+     "8": {
+      "fixed": 2,
+      "merged": 2
+     },
+     "9": {
+      "fixed": 0,
+      "merged": 0
+     }
+    },
+    "causes": {
+     "collateral": 6,
+     "conflict": 2,
+     "env": 2,
+     "stale": 2
+    },
+    "fix_runs": 12,
+    "mechanical": {
+     "rebless": 0,
+     "rebless_fallback": 0
+    }
+   },
+   "review_wait_min_median": 4.0,
+   "slices_merged": 32,
+   "slot_use": 0.695,
+   "usd": 97.14,
+   "usd_per_merged_churn_pr": 2.49,
+   "worker_hours": {
+    "new_work": 37.18,
+    "pr_fix": 1.17,
+    "precheck_retry": 1.47,
+    "send_back": 10.2
    }
   }
  },
@@ -35829,6 +36100,277 @@
      "precheck_retry": 2.72,
      "send_back": 5.83
     }
+   },
+   "2026-12-21": {
+    "api": {
+     "churn_by_caller": {
+      "adopt_orphan_prs": 195,
+      "ci_occupancy": 1148,
+      "ci_profile_sample": 252,
+      "ci_queue": 195,
+      "cmd_pr": 271,
+      "gh_json_etag": 496,
+      "red_main_issues": 195,
+      "tend_bot_prs": 207
+     },
+     "churn_calls": 4714,
+     "churn_writes": 371,
+     "churn_writes_busiest_hour": 37,
+     "peak_hour": 232,
+     "readings": 194,
+     "readings_at_zero": 0,
+     "used_by_hour": {
+      "02": 60,
+      "03": 232,
+      "04": 182,
+      "05": 113,
+      "06": 80,
+      "07": 106,
+      "08": 93,
+      "09": 97,
+      "10": 147,
+      "11": 141,
+      "12": 83,
+      "14": 119,
+      "15": 49,
+      "17": 84,
+      "18": 85,
+      "19": 100,
+      "20": 74,
+      "21": 111,
+      "22": 159,
+      "23": 40
+     },
+     "worker_calls": 359,
+     "worker_top_runs": {
+      "worker:11410-20261221T2239Z": 14,
+      "worker:11412-20261221T2257Z": 11,
+      "worker:11612-20261221T0451Z": 17,
+      "worker:11612-20261221T2017Z": 11,
+      "worker:11624-20261221T0257Z": 11
+     },
+     "worker_writes": 54
+    },
+    "churn_merged": 39,
+    "ci_busy_hours": 11.65,
+    "first_pass": {
+     "first_pass": 32,
+     "merged": 39
+    },
+    "holds": {
+     "pace": 0,
+     "paused": 0,
+     "prs-need-work": 0
+    },
+    "idle_blockers": {
+     "#11647": 2,
+     "#11653": 2,
+     "#11699": 5,
+     "#11701": 4,
+     "#11702": 4
+    },
+    "idle_causes": {
+     "blocked": 10,
+     "ci-admission": 19,
+     "empty": 2,
+     "off-focus": 4,
+     "wait": 12
+    },
+    "idle_hours": 2.43,
+    "idle_ticks": 30,
+    "items_done": 3,
+    "limits": {
+     "hosts": 1,
+     "hours": {
+      "00": {
+       "unknown": 60
+      },
+      "01": {
+       "unknown": 60
+      },
+      "02": {
+       "unknown": 60
+      },
+      "03": {
+       "code-gen": 33,
+       "unknown": 27
+      },
+      "04": {
+       "ci": 16,
+       "code-gen": 14,
+       "no-work": 7,
+       "unknown": 23
+      },
+      "05": {
+       "code-gen": 21,
+       "no-work": 15,
+       "unknown": 24
+      },
+      "06": {
+       "no-work": 11,
+       "unknown": 49
+      },
+      "07": {
+       "ci": 11,
+       "code-gen": 9,
+       "no-work": 11,
+       "unknown": 29
+      },
+      "08": {
+       "ci": 29,
+       "code-gen": 12,
+       "unknown": 19
+      },
+      "09": {
+       "code-gen": 42,
+       "no-work": 6,
+       "unknown": 12
+      },
+      "10": {
+       "box": 21,
+       "code-gen": 16,
+       "unknown": 23
+      },
+      "11": {
+       "box": 18,
+       "ci": 17,
+       "no-work": 11,
+       "unknown": 14
+      },
+      "12": {
+       "box": 17,
+       "code-gen": 12,
+       "no-work": 13,
+       "unknown": 18
+      },
+      "13": {
+       "box": 11,
+       "code-gen": 5,
+       "unknown": 44
+      },
+      "14": {
+       "unknown": 60
+      },
+      "15": {
+       "box": 8,
+       "code-gen": 49,
+       "unknown": 3
+      },
+      "16": {
+       "code-gen": 5,
+       "unknown": 55
+      },
+      "17": {
+       "unknown": 60
+      },
+      "18": {
+       "ci": 30,
+       "code-gen": 11,
+       "no-work": 10,
+       "unknown": 9
+      },
+      "19": {
+       "box": 11,
+       "ci": 11,
+       "no-work": 13,
+       "unknown": 25
+      },
+      "20": {
+       "code-gen": 25,
+       "unknown": 35
+      },
+      "21": {
+       "code-gen": 27,
+       "unknown": 33
+      },
+      "22": {
+       "ci": 11,
+       "code-gen": 29,
+       "unknown": 20
+      },
+      "23": {
+       "ci": 27,
+       "code-gen": 26,
+       "unknown": 7
+      }
+     },
+     "minutes": {
+      "box": 86,
+      "ci": 152,
+      "code-gen": 336,
+      "no-work": 97,
+      "unknown": 769
+     }
+    },
+    "loop_runs": 26,
+    "loops_per_merged_pr": 0.67,
+    "max_workers": 3,
+    "new_work_share": 0.743,
+    "paused_hours": 0.0,
+    "pr_open_to_merge_h_median": 0.6,
+    "precheck": {
+     "failed_again": 1,
+     "passed": 36,
+     "sent_back": 3
+    },
+    "quality": {
+     "by_size": {
+      "1-2": {
+       "fixed": 0,
+       "merged": 19
+      },
+      "10+": {
+       "fixed": 0,
+       "merged": 0
+      },
+      "3-4": {
+       "fixed": 2,
+       "merged": 8
+      },
+      "5": {
+       "fixed": 1,
+       "merged": 4
+      },
+      "6": {
+       "fixed": 1,
+       "merged": 3
+      },
+      "7": {
+       "fixed": 1,
+       "merged": 3
+      },
+      "8": {
+       "fixed": 2,
+       "merged": 2
+      },
+      "9": {
+       "fixed": 0,
+       "merged": 0
+      }
+     },
+     "causes": {
+      "collateral": 6,
+      "conflict": 2,
+      "env": 2,
+      "stale": 2
+     },
+     "fix_runs": 12,
+     "mechanical": {
+      "rebless": 0,
+      "rebless_fallback": 0
+     }
+    },
+    "review_wait_min_median": 4.0,
+    "slices_merged": 32,
+    "slot_use": 0.695,
+    "usd": 97.14,
+    "usd_per_merged_churn_pr": 2.49,
+    "worker_hours": {
+     "new_work": 37.18,
+     "pr_fix": 1.17,
+     "precheck_retry": 1.47,
+     "send_back": 10.2
+    }
    }
   },
   "nyx": {
@@ -50442,5 +50984,5 @@
   }
  },
  "repo": "squid-protocol/gitgalaxy",
- "updated": "2026-12-21T02:54Z"
+ "updated": "2026-12-22T00:04Z"
 }
