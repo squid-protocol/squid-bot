@@ -59,12 +59,12 @@
 <g class="root">
   <rect class="bg" x="0.5" y="0.5" width="919" height="203" rx="10"/>
   <text class="h1" x="24" y="36">squid-protocol/gitgalaxy: what is stuck right now</text>
-  <text class="lead" x="24" y="58">1 of 6 open PRs have not moved in 6+ hours.</text>
+  <text class="lead" x="24" y="58">1 of 8 open PRs have not moved in 6+ hours.</text>
   <text class="lead" x="24" y="77">A PR with two reasons counts under both. A cause shared by 3+ PRs is one problem, not 3.</text>
   <text class="h2" x="24" y="120">dependency bump</text>
-  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>dependency bump: 1 PRs, oldest 5.2 days: #11438</title></rect>
-  <text class="meta" x="638.0" y="120">1 PRs · oldest 5.2 days</text>
+  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>dependency bump: 1 PRs, oldest 6.2 days: #11438</title></rect>
+  <text class="meta" x="638.0" y="120">1 PRs · oldest 6.2 days</text>
   <text class="h2" x="24" y="158">Main: no red-main issue open.</text>
-  <text class="meta" x="24" y="182">Read from the GitHub API at 2026-12-24T03:51Z; draft and dependency PRs are counted but are not failures.</text>
+  <text class="meta" x="24" y="182">Read from the GitHub API at 2026-12-25T03:34Z; draft and dependency PRs are counted but are not failures.</text>
 </g>
 </svg>
