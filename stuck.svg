@@ -62,21 +62,21 @@
   <text class="lead" x="24" y="58">1 of 9 open PRs have not moved in 6+ hours.</text>
   <text class="lead" x="24" y="77">A PR with two reasons counts under both. A cause shared by 3+ PRs is one problem, not 3.</text>
   <text class="h2" x="24" y="120">Small audits</text>
-  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>Small audits: 1 PRs, oldest 12 h: #12261</title></rect>
-  <text class="meta" x="638.0" y="120">1 PRs · oldest 12 h</text>
+  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>Small audits: 1 PRs, oldest 17 h: #12261</title></rect>
+  <text class="meta" x="638.0" y="120">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="146">full-suite</text>
-  <rect class="stk-one" x="330" y="134" width="300.0" height="16" rx="3"><title>full-suite: 1 PRs, oldest 12 h: #12261</title></rect>
-  <text class="meta" x="638.0" y="146">1 PRs · oldest 12 h</text>
+  <rect class="stk-one" x="330" y="134" width="300.0" height="16" rx="3"><title>full-suite: 1 PRs, oldest 17 h: #12261</title></rect>
+  <text class="meta" x="638.0" y="146">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="172">full-suite part 1/6</text>
-  <rect class="stk-one" x="330" y="160" width="300.0" height="16" rx="3"><title>full-suite part 1/6: 1 PRs, oldest 12 h: #12261</title></rect>
-  <text class="meta" x="638.0" y="172">1 PRs · oldest 12 h</text>
+  <rect class="stk-one" x="330" y="160" width="300.0" height="16" rx="3"><title>full-suite part 1/6: 1 PRs, oldest 17 h: #12261</title></rect>
+  <text class="meta" x="638.0" y="172">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="198">mypy-audit</text>
-  <rect class="stk-one" x="330" y="186" width="300.0" height="16" rx="3"><title>mypy-audit: 1 PRs, oldest 12 h: #12261</title></rect>
-  <text class="meta" x="638.0" y="198">1 PRs · oldest 12 h</text>
+  <rect class="stk-one" x="330" y="186" width="300.0" height="16" rx="3"><title>mypy-audit: 1 PRs, oldest 17 h: #12261</title></rect>
+  <text class="meta" x="638.0" y="198">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="224">ruff-audit</text>
-  <rect class="stk-one" x="330" y="212" width="300.0" height="16" rx="3"><title>ruff-audit: 1 PRs, oldest 12 h: #12261</title></rect>
-  <text class="meta" x="638.0" y="224">1 PRs · oldest 12 h</text>
+  <rect class="stk-one" x="330" y="212" width="300.0" height="16" rx="3"><title>ruff-audit: 1 PRs, oldest 17 h: #12261</title></rect>
+  <text class="meta" x="638.0" y="224">1 PRs · oldest 17 h</text>
   <text class="h2" x="24" y="262">Main: no red-main issue open.</text>
-  <text class="meta" x="24" y="286">Read from the GitHub API at 2026-12-27T22:49Z; draft and dependency PRs are counted but are not failures.</text>
+  <text class="meta" x="24" y="286">Read from the GitHub API at 2026-12-28T03:35Z; draft and dependency PRs are counted but are not failures.</text>
 </g>
 </svg>
