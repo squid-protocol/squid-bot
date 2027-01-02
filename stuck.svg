@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 178" width="920" height="178" role="img" aria-label="squid-protocol/gitgalaxy stuck PRs by cause">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 230" width="920" height="230" role="img" aria-label="squid-protocol/gitgalaxy stuck PRs by cause">
 <style>
   .root { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781; --grid:#e1e0d9;
           --axis:#c3c2b7; --border:rgba(11,11,11,0.10); --tile:#f4f3f0; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
@@ -57,11 +57,17 @@
   .stk-one { fill: var(--s1); } .stk-shared { fill: var(--failed); }
 </style>
 <g class="root">
-  <rect class="bg" x="0.5" y="0.5" width="919" height="177" rx="10"/>
+  <rect class="bg" x="0.5" y="0.5" width="919" height="229" rx="10"/>
   <text class="h1" x="24" y="36">squid-protocol/gitgalaxy: what is stuck right now</text>
-  <text class="lead" x="24" y="58">None of the 8 open PRs is stuck.</text>
+  <text class="lead" x="24" y="58">2 of 7 open PRs have not moved in 6+ hours.</text>
   <text class="lead" x="24" y="77">A PR with two reasons counts under both. A cause shared by 3+ PRs is one problem, not 3.</text>
-  <text class="h2" x="24" y="132">Main: 1 red-main issue(s) open, the oldest 2 h.</text>
-  <text class="meta" x="24" y="156">Read from the GitHub API at 2026-12-30T03:56Z; draft and dependency PRs are counted but are not failures.</text>
+  <text class="h2" x="24" y="120">dependency bump</text>
+  <rect class="stk-one" x="330" y="108" width="300.0" height="16" rx="3"><title>dependency bump: 1 PRs, oldest 17 h: #12777</title></rect>
+  <text class="meta" x="638.0" y="120">1 PRs · oldest 17 h</text>
+  <text class="h2" x="24" y="146">merge conflict</text>
+  <rect class="stk-one" x="330" y="134" width="300.0" height="16" rx="3"><title>merge conflict: 1 PRs, oldest 12 h: #12811</title></rect>
+  <text class="meta" x="638.0" y="146">1 PRs · oldest 12 h</text>
+  <text class="h2" x="24" y="184">Main: 1 red-main issue(s) open, the oldest 6 h.</text>
+  <text class="meta" x="24" y="208">Read from the GitHub API at 2027-01-02T03:54Z; draft and dependency PRs are counted but are not failures.</text>
 </g>
 </svg>
